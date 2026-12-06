@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة المثالي · الصف الثاني عشر العلمي - الفترة الدراسية الأولى</title>
+<style>
+  :root {
+    --primary: #0f4c5c;
+    --primary-light: #1b6b80;
+    --secondary: #2a9d8f;
+    --accent: #e76f51;
+    --grade12-primary: #1e3a8a;
+    --grade12-light: #2563eb;
+    --bg-main: #f4f8f9;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --selected-bg: #e0f2fe;
+    --selected-border: #0284c7;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --warning-bg: #fef9c3;
+    --warning-text: #854d0e;
+  }
+
+  body.grade-12 {
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+  }
+  body.grade-10 {
+    --primary: #065f46;
+    --primary-light: #059669;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Cairo', 'Tajawal', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.7;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f4c5c' stroke-opacity='0.05' stroke-width='1.5'%3E%3Cpolygon points='30,10 47,20 47,40 30,50 13,40 13,20'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3Cline x1='47' y1='20' x2='65' y2='10'/%3E%3Ccircle cx='68' cy='8' r='3'/%3E%3Cpath d='M85,70 L95,70 L95,82 L105,102 C107,106 104,110 100,110 L80,110 C76,110 73,106 75,102 L85,82 Z'/%3E%3Cline x1='80' y1='96' x2='100' y2='96'/%3E%3Ccircle cx='90' cy='103' r='2'/%3E%3Ccircle cx='92' cy='90' r='1.5'/%3E%3Ccircle cx='20' cy='90' r='12'/%3E%3Cellipse cx='20' cy='90' rx='18' ry='6' transform='rotate(30 20 90)'/%3E%3Cellipse cx='20' cy='90' rx='18' ry='6' transform='rotate(-30 20 90)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Header & Top Bar */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 16px 24px;
+    box-shadow: 0 4px 12px rgba(15, 76, 92, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background 0.3s ease;
+  }
+
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .brand-title span {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    display: block;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timer-box {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+
+  .timer-box.warning {
+    background: #dc2626;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.75; }
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-light {
+    background: white;
+    color: var(--primary);
+  }
+  .btn-light:hover { background: #f1f5f9; }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: white;
+  }
+  .btn-secondary:hover { background: #21867a; }
+
+  .btn-danger {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-danger:hover { background: #d65a3c; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+  }
+  .btn-outline:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* Grade & Exam Selector Bars */
+  .grade-selector-bar {
+    background: #eef4f7;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+  }
+
+  .grade-selector-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .grade-btn {
+    padding: 10px 20px;
+    border: 2px solid var(--border-color);
+    background: white;
+    color: var(--text-main);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .grade-btn.active-g11 {
+    background: #0f4c5c;
+    color: white;
+    border-color: #0f4c5c;
+    box-shadow: 0 3px 10px rgba(15, 76, 92, 0.25);
+  }
+
+  .grade-btn.active-g12 {
+    background: #1e3a8a;
+    color: white;
+    border-color: #1e3a8a;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+  }
+  .grade-btn.active-g10 {
+    background: #065f46;
+    color: white;
+    border-color: #065f46;
+    box-shadow: 0 3px 10px rgba(6, 95, 70, 0.25);
+  }
+
+  .exam-selector-bar {
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+  }
+
+  .exam-selector-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .exam-tab {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border-color);
+    background: #f8fafc;
+    color: var(--text-main);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .exam-tab.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  /* Main Layout */
+  .main-wrapper {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .main-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sidebar Navigation & Progress */
+  .sidebar {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    position: sticky;
+    top: 90px;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar {
+      position: static;
+    }
+  }
+
+  .sidebar h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stat-card .num {
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .stat-card.answered .num { color: var(--secondary); }
+  .stat-card.unanswered .num { color: var(--accent); }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-left: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    font-size: 0.88rem;
+    text-align: right;
+    transition: all 0.15s;
+  }
+
+  .nav-item:hover {
+    border-color: var(--primary-light);
+    background: #f0f9ff;
+  }
+
+  .nav-badge {
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  .nav-badge.done {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .nav-badge.pending {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+  }
+
+  /* Student Info Card & Official Exam Header */
+  .exam-paper {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+  }
+
+  .official-header {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: linear-gradient(to bottom, #f8fcfd, #ffffff);
+  }
+
+  .official-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .official-title {
+    text-align: center;
+    margin: 8px 0;
+  }
+
+  .official-title h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.3rem;
+    color: #0f172a;
+  }
+
+  .official-title p {
+    margin: 2px 0;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .input-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary);
+  }
+
+  .input-group input, .input-group select {
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    background: white;
+  }
+
+  .input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Group & Question Styling */
+  .group-banner {
+    background: var(--primary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 28px 0 18px 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .group-banner small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.9rem;
+    opacity: 0.95;
+    margin-top: 2px;
+  }
+
+  .question-block {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    transition: border-color 0.2s;
+  }
+
+  .question-block:hover {
+    border-color: #94a3b8;
+  }
+
+  .question-header {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .sub-item {
+    margin-bottom: 18px;
+    padding: 14px;
+    background: #fafcfd;
+    border-radius: 8px;
+    border: 1px solid #edf2f7;
+  }
+
+  .item-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+
+  /* Chemistry Equations & LTR spans */
+  .chem {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-weight: 600;
+    padding: 0 3px;
+  }
+
+  sub, sup {
+    font-size: 0.78em;
+    line-height: 0;
+  }
+
+  /* MCQ Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .option-label:hover {
+    border-color: var(--primary-light);
+    background: #f0f9ff;
+  }
+
+  .option-label.selected {
+    background: var(--selected-bg);
+    border-color: var(--selected-border);
+    color: #0369a1;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+  }
+
+  .option-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #64748b;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: bold;
+    background: white;
+  }
+
+  .option-label.selected .option-box {
+    background: var(--selected-border);
+    border-color: var(--selected-border);
+    color: white;
+  }
+
+  /* Text inputs for fill-in-blanks & terms */
+  .inline-input {
+    width: 100%;
+    max-width: 480px;
+    padding: 9px 12px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 7px;
+    font-size: 1rem;
+    background: white;
+    margin-top: 6px;
+  }
+
+  .inline-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+
+  /* Essay Workspace & Image Upload */
+  .essay-workspace {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .essay-textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    resize: vertical;
+    font-family: inherit;
+  }
+
+  .essay-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fafdff;
+  }
+
+  .upload-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .upload-btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .image-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .preview-card {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  }
+
+  .preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+
+  .remove-img-btn {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(220, 38, 38, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tables inside questions */
+  .chem-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: white;
+  }
+
+  .chem-table th, .chem-table td {
+    border: 1.5px solid #94a3b8;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .chem-table th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  /* Diagrams container */
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  /* Bottom Action Bar */
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: white;
+    border-radius: 12px;
+    max-width: 750px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    color: var(--primary);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #0f172a;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  @media print {
+    header, .grade-selector-bar, .exam-selector-bar, .sidebar, .bottom-actions, .upload-controls, .remove-img-btn {
+      display: none !important;
+    }
+    .main-wrapper {
+      display: block;
+    }
+    .exam-paper {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+    }
+  }
+
+  .teacher-credit-banner {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    padding: 5px 12px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+  }
+  .footer-credit {
+    max-width: 1200px;
+    margin: 24px auto 32px auto;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.02rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  @media print {
+    .footer-credit {
+      display: block !important;
+      margin-top: 20px;
+      border: 1px solid #333;
+      box-shadow: none;
+    }
+  }
+
+
+  .option-label.correct-choice {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2);
+  }
+  .option-label.correct-choice .option-box {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    color: #ffffff !important;
+  }
+  .option-label.wrong-choice {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+  }
+  .option-label.wrong-choice .option-box {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+  }
+  .instant-feedback {
+    margin-top: 8px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .instant-feedback.is-correct {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .instant-feedback.is-wrong {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+  .model-answer-toggle {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #86efac;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .model-answer-toggle:hover {
+    background: #dcfce7;
+  }
+  .model-answer-box {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    border-right: 4px solid #16a34a;
+    border-radius: 6px;
+    color: #14532d;
+    font-size: 0.94rem;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .model-answer-box.visible {
+    display: block;
+  }
+  .no-key-badge {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+</style>
+<style>
+.choice{background:#fff;border:1px solid #94a3b8;border-radius:8px;max-width:100%;margin:.5em 0;overflow-wrap:anywhere}
+.choice summary,.choice-list button,.solution{white-space:pre-line;line-height:1.65;text-align:start}.choice summary{padding:.65em;cursor:pointer}.choice-list{padding:.5em;display:grid;gap:.4em}.choice-list button{display:block;width:100%;background:#f8fafc;color:#172554;border:1px solid #ccd6e2}.solution,.review-row{padding:.7em;border-radius:6px;margin:.5em 0}.right{background:#dcfce7}.wrong{background:#fee2e2}.omit{display:block;margin:.5em 0}.omit select,.teacher select,.teacher input{padding:.4em;border:1px solid #aab8c8;border-radius:6px}.teacher{padding:.75em max(3%,12px);background:#edf3fa;color:#172554}.teacher summary{font-weight:700;cursor:pointer}.teacher .tools,.tools{display:flex;gap:.55em;align-items:center;flex-wrap:wrap;margin:.7em 0}.tools button{cursor:pointer}.edit-dialog{margin:auto;width:min(700px,94vw);max-height:88vh;border:0;border-radius:14px;padding:1.1em;color:#172554}.edit-dialog::backdrop{background:#182a4299}.edit-dialog label{display:block;font-weight:bold;margin:.6em 0}.richfield{border:1px solid #9aabbd;min-height:2.4em;padding:.5em;white-space:pre-wrap;overflow:auto;font-weight:normal}.edit-link{font:inherit;padding:.2em .6em;margin:.15em;border:1px solid #a7b8c6;background:white;color:#24547b;border-radius:6px;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+@media print{.teacher,.edit-link,.edit-dialog,.choice-list{display:none!important}}
+</style><style id="customStyle"></style>
+<style>.diagram-box{overflow-x:auto}.sub-item.cell-entry{display:inline-block;border:0;background:transparent;margin:0;padding:2px;max-width:100%}.cell-entry select{width:100%;max-width:25em;min-width:6em;font:inherit;color:inherit;border:1px solid #879ba5;border-radius:5px;padding:.32em;background:white}.cell-entry .solution{font-size:.9em}.cell-entry .edit-link{font-size:.75em}.cell-entry [hidden]{display:none!important}</style></head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="brand-title">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path>
+        <path d="M7 14h10"></path>
+      </svg>
+      <div>
+        <h1>منصة المثالي لامتحانات الكيمياء</h1>
+        <span id="headerSubtitle">الصف الثاني عشر العلمي - الفترة الدراسية الأولى</span>
+        <div class="teacher-credit-banner" id="topTeacherCredit">منصة المثالي</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="timer-box" id="timerBox">
+        <span>⏱️ الوقت المتبقي:</span>
+        <span id="timerDisplay">02:00:00</span>
+      </div>
+      <select id="timerDurationSelect" class="btn btn-light" onchange="setCustomTimer(this.value)" title="تحديد مدة المؤقت">
+        <option value="120">ساعتان (120 دقيقة)</option>
+        <option value="90">90 دقيقة</option>
+        <option value="60">60 دقيقة</option>
+        <option value="45">45 دقيقة</option>
+        <option value="30">30 دقيقة</option>
+      </select>
+      <button class="btn btn-light" onclick="toggleTimerPause()" id="pauseTimerBtn">إيقاف مؤقت</button>
+      <button class="btn btn-secondary" onclick="manualSave()">💾 حفظ الإجابات</button>
+    </div>
+  </div>
+</header>
+
+
+
+
+<!-- Grade Switcher -->
+
+
+<!-- Exam Selector Tabs -->
+<div class="exam-selector-bar">
+  <div class="exam-selector-inner" id="examTabsContainer">
+    <strong style="color: var(--primary); margin-left: 8px;">اختر الامتحان:</strong>
+  </div>
+</div>
+
+<div class="main-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>📊 متابعة الإنجاز والتنقل</h3>
+    <div class="stats-grid">
+      <div class="stat-card answered">
+        <span class="num" id="answeredCount">0</span>
+        <span>تمت الإجابة عنها</span>
+      </div>
+      <div class="stat-card unanswered">
+        <span class="num" id="unansweredCount">0</span>
+        <span>لم تتم الإجابة</span>
+      </div>
+    </div>
+    <div style="margin-bottom: 12px; font-size: 0.85rem; color: var(--text-muted);">
+      اضغط على أي سؤال للانتقال المباشر إليه:
+    </div>
+    <div class="nav-list" id="questionNavList"></div>
+    <hr style="margin: 16px 0; border: 0; border-top: 1px solid #e2e8f0;">
+    <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-bottom: 8px;" onclick="openReviewModal()">
+      🔍 مراجعة الإجابات
+    </button>
+    <button class="btn btn-danger" style="width: 100%; justify-content: center;" onclick="submitExam()">
+      ✅ إنهاء الامتحان والتسليم
+    </button>
+  </aside>
+
+  <!-- Exam Paper Area -->
+  <main class="exam-paper" id="examPaperArea">
+    <div class="official-header" id="officialHeader"></div>
+
+    <div class="student-info-grid">
+      <div class="input-group">
+        <label for="studentName">اسم الطالب / الطالبة:</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك الرباعي هنا..." oninput="saveStudentInfo()">
+      </div>
+      <div class="input-group">
+        <label for="studentClass">الصف / الشعبة:</label>
+        <input type="text" id="studentClass" placeholder="مثال: 11 علمي / 1 أو 12 علمي / 2" oninput="saveStudentInfo()">
+      </div>
+      <div class="input-group">
+        <label for="studentId">الرقم المدني / رقم الجلوس (اختياري):</label>
+        <input type="text" id="studentId" placeholder="أدخل الرقم..." oninput="saveStudentInfo()">
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="bottom-actions">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="manualSave()">💾 حفظ الإجابات الآن</button>
+        <button class="btn btn-outline" onclick="clearCurrentExam()">🗑️ مسح إجابات هذا الامتحان</button>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="openReviewModal()">🔍 مراجعة شاملة قبل التسليم</button>
+        <button class="btn btn-danger" onclick="submitExam()">✅ إنهاء الامتحان وتسليم الإجابات</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<footer class="footer-credit">منصة المثالي</footer>
+
+<!-- Review / Submission Modal -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle">مراجعة الإجابات قبل التسليم</h3>
+      <button class="btn btn-outline" onclick="closeModal()">إغلاق ✖</button>
+    </div>
+    <div id="modalBody"></div>
+    <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Image Zoom Modal -->
+<div class="modal-overlay" id="imageZoomModal" onclick="this.classList.remove('open')">
+  <img id="zoomedImg" src="" style="max-width: 92vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+</div>
+
+<div class="toast" id="toastMsg">تم حفظ الإجابات تلقائياً</div>
+
+<script type="application/json" id="book">{"grades":{"grade12":{"label":"الصف الثاني عشر العلمي - الفترة الدراسية الأولى","exams":[{"id":"g12_exam_1","tabTitle":"1) امتحان 2025/2024م","header":{"country":"دولة الكويت - وزارة التربية - التوجيه الفني العام للعلوم","title":"امتحان نهاية الفترة الدراسية الأولى للعام الدراسي 2025/2024 م","subject":"المادة: الكيمياء | الصف الثاني عشر العلمي | الزمن: ساعتان","note":"ملاحظة هامة: عدد صفحات الامتحان (7) صفحات مختلفة"},"sections":[{"banner":"المجموعة الأولى: الأسئلة الموضوعية","subBanner":"(السؤالين الأول والثاني - كلاهما إجباري)","questions":[{"id":"g12_e1_q1","title":"السؤال الأول:","parts":[{"partTitle":"(أ): اختر الإجابة الصحيحة لكل من العبارات التالية وضع علامة (√) في المربع المقابل لها:","type":"mcq","items":[{"id":"g12_e1_q1_a_1","text":"(1) تتميز الغازات جميعها بالخصائص التالية عدا واحدة منها:","options":["ليس لها شكل ثابت","ليس لها حجم ثابت","لها القدرة على الانتشار بسرعة","قوى التجاذب بين الجسيمات كبيرة"],"correct":3},{"id":"g12_e1_q1_a_2","text":"(2) أقل درجة حرارة ينعدم عندها حجم الغاز نظريًا بفرض ثبات ضغطه:","options":["\u003cspan class='chem'>-273 °C\u003c/span>","\u003cspan class='chem'>273 °C\u003c/span>","\u003cspan class='chem'>-273 K\u003c/span>","\u003cspan class='chem'>100 K\u003c/span>"],"correct":0},{"id":"g12_e1_q1_a_3","text":"(3) على ضوء فهمك لنظرية التصادم:","options":["كل تصادم بين جسيمات المواد المتفاعلة يؤدي إلى تفاعل.","التصادمات بين الجسيمات التي لها طاقة أقل من طاقة التنشيط تؤدي إلى تفاعلات بطيئة.","التصادمات بين جسيمات المواد المتفاعلة هي الشرط اللازم لحدوث التفاعل لكنه غير كافي.","التصادمات بين الجسيمات التي لها طاقة أكبر من طاقة التنشيط لا تتفاعل."],"correct":2},{"id":"g12_e1_q1_a_4","text":"(4) أسرع التغيرات الكيميائية التالية:","options":["احتراق الشمع","نضج الفاكهة","صدأ الحديد في الهواء الجوي الرطب","الشيخوخة مع التقدم في السن"],"correct":0},{"id":"g12_e1_q1_a_5","text":"(5) أحد الأنواع التالية لا يُعتبر حمض أو قاعدة حسب تعريف برونستد - لوري:","options":["\u003cspan class='chem'>HSO\u003csub>4\u003c/sub>\u003csup>-\u003c/sup>\u003c/span>","\u003cspan class='chem'>AlCl\u003csub>3\u003c/sub>\u003c/span>","\u003cspan class='chem'>NH\u003csub>4\u003c/sub>\u003csup>+\u003c/sup>\u003c/span>","\u003cspan class='chem'>NH\u003csub>3\u003c/sub>\u003c/span>"],"correct":1},{"id":"g12_e1_q1_a_6","text":"(6) أكثر المحاليل حمضية عند (\u003cspan class='chem'>25°C\u003c/span>) هو المحلول الذي يكون له:","options":["\u003cspan class='chem'>[OH\u003csup>-\u003c/sup>] = 1 × 10\u003csup>-4\u003c/sup> M\u003c/span>","\u003cspan class='chem'>[H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>] = 1 × 10\u003csup>-7\u003c/sup> M\u003c/span>","\u003cspan class='chem'>pH = 12\u003c/span>","\u003cspan class='chem'>pOH = 13\u003c/span>"],"correct":3}]},{"partTitle":"(ب): أكتب كلمة (صحيحة) بين القوسين المقابلين للعبارة الصحيحة وكلمة (خطأ) بين القوسين المقابلين للعبارة الخطأ في كل مما يلي:","type":"mcq","items":[{"id":"g12_e1_q1_b_1","text":"(1) إذا تضاعفت درجة الحرارة المطلقة لكمية معينة من غاز عند ثبات حجم الوعاء فإن ضغط الغاز المحبوس يقل للنصف.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e1_q1_b_2","text":"(2) من خواص الغاز المثالي أن جسيماته لا تتجاذب ولا تتنافر مع بعضها البعض.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e1_q1_b_3","text":"(3) لا تتغير قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) عند زيادة تراكيز المتفاعلات لأي تفاعل متزن طالما بقيت درجة الحرارة ثابتة.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e1_q1_b_4","text":"(4) الصيغة الكيميائية للحمض المرافق للأمونيا هي (\u003cspan class='chem'>NH\u003csub>3\u003c/sub>\u003c/span>).","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e1_q1_b_5","text":"(5) ثابت التأين للماء (\u003cspan class='chem'>K\u003csub>w\u003c/sub>\u003c/span>) يساوي (\u003cspan class='chem'>1 × 10\u003csup>-14\u003c/sup>\u003c/span>) عند جميع درجات الحرارة.","options":["صحيحة","خطأ"],"correct":1}]}]},{"id":"g12_e1_q2","title":"السؤال الثاني:","parts":[{"partTitle":"(أ): اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:","type":"short_text","items":[{"id":"g12_e1_q2_a_1","text":"(1) حجم المول الواحد من أي غاز عند الظروف القياسية يساوي (\u003cspan class='chem'>22.4 L\u003c/span>).","correct":0,"options":["الحجم المولي للغاز","القواعد الضعيفة","المادة المانعة للتفاعل","الغاز المثالي"]},{"id":"g12_e1_q2_a_2","text":"(2) الغاز الذي يخضع لقوانين الغازات وتنطبق عليه فرضيات النظرية الحركية للغازات.","correct":0,"options":["الغاز المثالي","حمض أرهينيوس","القواعد الضعيفة","الحجم المولي للغاز"]},{"id":"g12_e1_q2_a_3","text":"(3) مادة تعارض تأثير المادة المحفزة مما يؤدي إلى بطء التفاعلات أو انعدامها.","correct":0,"options":["المادة المانعة للتفاعل","الحجم المولي للغاز","القواعد الضعيفة","الغاز المثالي"]},{"id":"g12_e1_q2_a_4","text":"(4) المركبات التي تحتوي على هيدروجين وتتأين لتعطي كاتيونات الهيدروجين (\u003cspan class='chem'>H\u003csup>+\u003c/sup>\u003c/span>) في المحلول المائي.","correct":0,"options":["حمض أرهينيوس","الغاز المثالي","القواعد الضعيفة","الحجم المولي للغاز"]},{"id":"e12_1_q2_a_5","text":"(5) القواعد التي تتأين جزئيًا في محاليها المائية وتشكل حالة اتزان.","correct":0,"options":["القواعد الضعيفة","الغاز المثالي","الحجم المولي للغاز","حمض أرهينيوس"]}]},{"partTitle":"(ب): املأ الفراغات في الجمل والمعادلات التالية بما يناسبها علمياً:","type":"short_text","items":[{"id":"g12_e1_q2_b_1","text":"(1) عينة من غاز الهيدروجين موضوعة في إناء عند درجة حرارة (\u003cspan class='chem'>-37°C\u003c/span>) فتكون درجة حرارتها المطلقة ................. \u003cspan class='chem'>K\u003c/span>.","correct":0,"options":["236 K","118 K","472 K","354 K"]},{"id":"g12_e1_q2_b_2","text":"(2) عدد الجسيمات الموجودة في (\u003cspan class='chem'>2 L\u003c/span>) من غاز الهيدروجين ................. عدد الجسيمات الموجودة في (\u003cspan class='chem'>2 L\u003c/span>) من غاز الأكسجين عند نفس الظروف من الضغط ودرجة الحرارة.","correct":0,"options":["يساوي","أكبر من","أقل من"]},{"id":"g12_e1_q2_b_3","text":"(3) تتناسب سرعة التفاعل الكيميائي تناسبا ................. مع حجم الجسيمات المتفاعلة.","correct":0,"options":["عكسياً","طرديًا","بصورة مستقلة"]},{"id":"g12_e1_q2_b_4","text":"(4) سرعة احتراق كتلة كبيرة من الفحم ................. من سرعة احتراق الغبار الناعم للفحم.","correct":0,"options":["أقل","أكبر","متساوية"]},{"id":"g12_e1_q2_b_5","text":"(5) حمض (\u003cspan class='chem'>H\u003csub>2\u003c/sub>SO\u003csub>4\u003c/sub>\u003c/span>) من الأحماض ................. البروتون.","correct":0,"options":["ثنائية","أحادية","ثلاثية"]},{"id":"g12_e1_q2_b_6","text":"(6) الأحماض التي تتأين على عدة مراحل تكون درجة تأينها في المرحلة الأولى ................. من درجة تأينها في المرحلة الثانية.","correct":0,"options":["أقوى / أكبر","أقل","يساوي"]}]}]}],"optional":false},{"banner":"المجموعة الثانية: الأسئلة المقالية","subBanner":"(الأسئلة من الثالث إلى السادس - أحدهم اختياري - أجب عن ثلاث أسئلة من الأربعة)","questions":[{"id":"g12_e1_q3","title":"السؤال الثالث:","parts":[{"partTitle":"(أ): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e1_q3_a_1","text":"عينة من غاز تشغل حجمًا قدره (\u003cspan class='chem'>6 L\u003c/span>) عند درجة حرارة (\u003cspan class='chem'>27°C\u003c/span>) وتحت ضغط (\u003cspan class='chem'>101.3 kPa\u003c/span>) فإذا علمت أن كتلة هذه العينة تساوي (\u003cspan class='chem'>10.72 g\u003c/span>) و(\u003cspan class='chem'>R = 8.31\u003c/span>) فاحسب الكتلة الجزيئية لهذا الغاز.","correct":0,"options":["T = 27 + 273 = 300 K\nP × V = n × R × T → 101.3 × 6 = n × 8.31 × 300 → n = 0.2438 mol\nMwt = ms / n = 10.72 / 0.2438 ≈ 44 g/mol (في نموذج الإجابة: Mwt = ms / n)","T = 27 + 273 = 300 K\nP × V = n × R × T → 101.3 × 6 = n × 8.31 × 300 → n = 0.2438 mol\nMwt = ms / n = 10.72 / 0.2438 ≈ 88 g/mol (في نموذج الإجابة: Mwt = ms / n)","T = 27 + 273 = 300 K\nP × V = n × R × T → 101.3 × 6 = n × 8.31 × 300 → n = 0.2438 mol\nMwt = ms / n = 10.72 / 0.2438 ≈ 22 g/mol (في نموذج الإجابة: Mwt = ms / n)"]}]},{"partTitle":"(ب): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">2HCl\u003csub>(aq)\u003c/sub> + 2Na\u003csub>(s)\u003c/sub> → 2NaCl\u003csub>(aq)\u003c/sub> + H\u003csub>2(g)\u003c/sub>\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">N\u003csub>2\u003c/sub>O\u003csub>4(g)\u003c/sub> ⇌ 2NO\u003csub>2(g)\u003c/sub>\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) نوع التفاعل (عكوس - غير عكوس)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>تقليل درجة الحرارة\u003c/th>\u003cth>زيادة تركيز المواد\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) التأثير على سرعة التفاعل (تزيد - تقل)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> = 1.5 × 10\u003csup>-4\u003c/sup>\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> = 1.5 × 10\u003csup>2\u003c/sup>\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(3) موضع الاتزان باتجاه تكوين (المتفاعلات - النواتج)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_b_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e1_q3_b_1_c1","cell":true,"text":"2HCl(aq) + 2Na(s) → 2NaCl(aq) + H2(g) · (1) نوع التفاعل (عكوس - غير عكوس)","options":["غير عكوس","عكوس"],"correct":0},{"id":"g12_e1_q3_b_1_c2","cell":true,"text":"N2O4(g) ⇌ 2NO2(g) · (1) نوع التفاعل (عكوس - غير عكوس)","options":["عكوس","غير عكوس"],"correct":0},{"id":"g12_e1_q3_b_1_c3","cell":true,"text":"تقليل درجة الحرارة · (2) التأثير على سرعة التفاعل (تزيد - تقل)","options":["تقل","تزيد"],"correct":0},{"id":"g12_e1_q3_b_1_c4","cell":true,"text":"زيادة تركيز المواد · (2) التأثير على سرعة التفاعل (تزيد - تقل)","options":["تزيد","تقل"],"correct":0},{"id":"g12_e1_q3_b_1_c5","cell":true,"text":"Keq = 1.5 × 10-4 · (3) موضع الاتزان باتجاه تكوين (المتفاعلات - النواتج)","options":["المتفاعلات","النواتج"],"correct":0},{"id":"g12_e1_q3_b_1_c6","cell":true,"text":"Keq = 1.5 × 102 · (3) موضع الاتزان باتجاه تكوين (المتفاعلات - النواتج)","options":["النواتج","المتفاعلات"],"correct":0}]},{"partTitle":"(ج): اختر من القائمة (ب) ما يناسب القائمة (أ) بوضع الرقم المناسب أمامها بين القوسين:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>الرقم المناسب\u003c/th>\u003cth>القائمة (أ)\u003c/th>\u003cth>الرقم\u003c/th>\u003cth>القائمة (ب)\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_c_1_c1\">…\u003c/span>\u003c/td>\u003ctd>قانون تشارلز\u003c/td>\u003ctd>1\u003c/td>\u003ctd>\u003cspan class=\"chem\">P\u003csub>T\u003c/sub> = P\u003csub>1\u003c/sub> + P\u003csub>2\u003c/sub> + P\u003csub>3\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_c_1_c2\">…\u003c/span>\u003c/td>\u003ctd>درجة الحرارة\u003c/td>\u003ctd>2\u003c/td>\u003ctd>تتحرك جسيمات الغاز بسرعة في حركة عشوائية ثابتة.\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_c_1_c3\">…\u003c/span>\u003c/td>\u003ctd>قانون دالتون\u003c/td>\u003ctd>3\u003c/td>\u003ctd>أحد قوانين الغازات يوضح العلاقة بين الحجم ودرجة الحرارة المطلقة عند ثبوت (\u003cspan class=\"chem\">P\u003c/span>).\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q3_c_1_c4\">…\u003c/span>\u003c/td>\u003ctd>أحد فرضيات النظرية الحركية للغازات والتي تفترض التصادمات بين جزيئات الغاز مرنة تمامًا.\u003c/td>\u003ctd>4\u003c/td>\u003ctd>المتغير الذي يُغير من متوسط الطاقة الحركية لجسيمات الغاز.\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>-\u003c/td>\u003ctd>-\u003c/td>\u003ctd>5\u003c/td>\u003ctd>\u003cspan class=\"chem\">(P\u003csub>1\u003c/sub> × V\u003csub>1\u003c/sub>) / T\u003csub>1\u003c/sub> = (P\u003csub>2\u003c/sub> × V\u003csub>2\u003c/sub>) / T\u003csub>2\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e1_q3_c_1_c1","cell":true,"text":"الرقم المناسب · قانون تشارلز","options":["3","1","2","4","5"],"correct":0},{"id":"g12_e1_q3_c_1_c2","cell":true,"text":"الرقم المناسب · درجة الحرارة","options":["4","1","2","3","5"],"correct":0},{"id":"g12_e1_q3_c_1_c3","cell":true,"text":"الرقم المناسب · قانون دالتون","options":["1","2","3","4","5"],"correct":0},{"id":"g12_e1_q3_c_1_c4","cell":true,"text":"الرقم المناسب · أحد فرضيات النظرية الحركية للغازات والتي تفترض التصادمات بين جزيئات الغاز مرنة تمامًا.","options":["2","1","3","4","5"],"correct":0}]}]},{"id":"g12_e1_q4","title":"السؤال الرابع:","parts":[{"partTitle":"(أ): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e1_q4_a_1","text":"أدخل مزيج من (\u003cspan class='chem'>CO\u003csub>2\u003c/sub> , H\u003csub>2\u003c/sub>O\u003c/span>) في وعاء سعته (\u003cspan class='chem'>2 L\u003c/span>) وعند درجة حرارة معينة حدث الاتزان التالي:\u003cbr>\u003cspan class='chem'>CO\u003csub>2(g)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(g)\u003c/sub> ⇌ H\u003csub>2\u003c/sub>CO\u003csub>3(aq)\u003c/sub>\u003c/span>\u003cbr>وعند الاتزان وُجد أن المخلوط يحتوي على (\u003cspan class='chem'>0.4 mol\u003c/span>) من غاز (\u003cspan class='chem'>CO\u003csub>2\u003c/sub>\u003c/span>) و(\u003cspan class='chem'>0.3 mol\u003c/span>) من بخار الماء (\u003cspan class='chem'>H\u003csub>2\u003c/sub>O\u003c/span>) و(\u003cspan class='chem'>0.6 mol\u003c/span>) من حمض الكربونيك (\u003cspan class='chem'>H\u003csub>2\u003c/sub>CO\u003csub>3\u003c/sub>\u003c/span>). احسب قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>).","correct":0,"options":["[CO2] = 0.4/2 = 0.2 M | [H2O] = 0.3/2 = 0.15 M | [H2CO3] = 0.6/2 = 0.3 M\nKeq = [H2CO3] / ([H2O][CO2]) = 0.3 / (0.15 × 0.2) = 10","[CO2] = 0.4/2 = 0.2 M | [H2O] = 0.3/2 = 0.15 M | [H2CO3] = 0.6/2 = 0.3 M\nKeq = [H2CO3] / ([H2O][CO2]) = 0.3 / (0.15 × 0.2) = 20","[CO2] = 0.4/2 = 0.2 M | [H2O] = 0.3/2 = 0.15 M | [H2CO3] = 0.6/2 = 0.3 M\nKeq = [H2CO3] / ([H2O][CO2]) = 0.3 / (0.15 × 0.2) = 5"]}]},{"partTitle":"(ب): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>قاعدة لويس\u003c/th>\u003cth>حمض لويس\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) من خلال التفاعل التالي: \u003cspan class=\"chem\">H\u003csub>3\u003c/sub>N: + H\u003csup>+\u003c/sup> → NH\u003csub>4\u003c/sub>\u003csup>+\u003c/sup>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>بإضافة حمض قوي إلى الماء النقي\u003c/th>\u003cth>بإضافة قاعدة قوية إلى الماء النقي\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) تركيز \u003cspan class=\"chem\">[H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>]\u003c/span>: (أكبر / أقل)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">pK\u003csub>a\u003c/sub> = 5\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">pK\u003csub>a\u003c/sub> = 12\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(3) قوة الحمض: (قوي / ضعيف)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">Mg(OH)\u003csub>2\u003c/sub>\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">NaOH\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(4) الذوبانية: (عالية / منخفضة)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c7\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q4_b_1_c8\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e1_q4_b_1_c1","cell":true,"text":"قاعدة لويس · (1) من خلال التفاعل التالي: H3N: + H+ → NH4+","options":["NH₃","H⁺","Mg₃N₂","K₂O"],"correct":0},{"id":"g12_e1_q4_b_1_c2","cell":true,"text":"حمض لويس · (1) من خلال التفاعل التالي: H3N: + H+ → NH4+","options":["H⁺","NH₃","Mg₃N₂","K₂O"],"correct":0},{"id":"g12_e1_q4_b_1_c3","cell":true,"text":"بإضافة حمض قوي إلى الماء النقي · (2) تركيز [H3O+]: (أكبر / أقل)","options":["أكبر","أقل"],"correct":0},{"id":"g12_e1_q4_b_1_c4","cell":true,"text":"بإضافة قاعدة قوية إلى الماء النقي · (2) تركيز [H3O+]: (أكبر / أقل)","options":["أقل","أكبر"],"correct":0},{"id":"g12_e1_q4_b_1_c5","cell":true,"text":"pKa = 5 · (3) قوة الحمض: (قوي / ضعيف)","options":["أقوى نسبيًا","أضعف نسبيًا"],"correct":0},{"id":"g12_e1_q4_b_1_c6","cell":true,"text":"pKa = 12 · (3) قوة الحمض: (قوي / ضعيف)","options":["أضعف نسبيًا","أقوى نسبيًا"],"correct":0},{"id":"g12_e1_q4_b_1_c7","cell":true,"text":"Mg(OH)2 · (4) الذوبانية: (عالية / منخفضة)","options":["منخفضة","عالية"],"correct":0},{"id":"g12_e1_q4_b_1_c8","cell":true,"text":"NaOH · (4) الذوبانية: (عالية / منخفضة)","options":["عالية","منخفضة"],"correct":0}]},{"partTitle":"(ج): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e1_q4_c_1","text":"عينة من محلول ما قيمة الأس الهيدروجيني (\u003cspan class='chem'>pH\u003c/span>) لها تساوي (\u003cspan class='chem'>5.3\u003c/span>) عند (\u003cspan class='chem'>25°C\u003c/span>):\u003cbr>المطلوب حساب:\u003cbr>(1) قيمة الأس الهيدروكسيدي (\u003cspan class='chem'>pOH\u003c/span>):\u003cbr>(2) تركيز كاتيون الهيدرونيوم \u003cspan class='chem'>[H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>]\u003c/span>:\u003cbr>(3) تركيز أنيون الهيدروكسيد \u003cspan class='chem'>[OH\u003csup>-\u003c/sup>]\u003c/span>:","correct":0,"options":["(1) pOH = 14 - 5.3 = 8.7\n(2) [H3O+] = 10^-5.3 = 5 × 10^-6 M\n(3) [OH-] = 10^-14 / (5 × 10^-6) = 2 × 10^-9 M","(1) pOH = 14 - 5.3 = 8.7\n(2) [H3O+] = 10^-5.3 = 5 × 10^-6 M\n(3) [OH-] = 10^-14 / (5 × 10^-6) = 4 × 10^-9 M","(1) pOH = 14 - 5.3 = 8.7\n(2) [H3O+] = 10^-5.3 = 5 × 10^-6 M\n(3) [OH-] = 10^-14 / (5 × 10^-6) = 1 × 10^-9 M"]}]}]},{"id":"g12_e1_q5","title":"السؤال الخامس:","parts":[{"partTitle":"(أ): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>قانون بويل\u003c/th>\u003cth>قانون جاي لوساك\u003c/th>\u003cth>القانون الموحد للغازات\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) العامل الثابت\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c2\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c3\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth colspan=\"3\">في النظام المتزن: \u003cspan class=\"chem\">2NO\u003csub>(g)\u003c/sub> + Cl\u003csub>2(g)\u003c/sub> ⇌ 2NOCl\u003csub>(g)\u003c/sub> + Heat\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>رفع درجة الحرارة\u003c/th>\u003cth>زيادة تركيز المواد المتفاعلة\u003c/th>\u003cth>زيادة الضغط\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) التأثير على موضع الاتزان (الطردي - العكسي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c4\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q5_a_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e1_q5_a_1_c1","cell":true,"text":"قانون بويل · (1) العامل الثابت","options":["n وT","n وV","n","n وP"],"correct":0},{"id":"g12_e1_q5_a_1_c2","cell":true,"text":"قانون جاي لوساك · (1) العامل الثابت","options":["n وV","n وT","n","n وP"],"correct":0},{"id":"g12_e1_q5_a_1_c3","cell":true,"text":"القانون الموحد للغازات · (1) العامل الثابت","options":["n","n وT","n وV","n وP"],"correct":0},{"id":"g12_e1_q5_a_1_c4","cell":true,"text":"رفع درجة الحرارة · (2) التأثير على موضع الاتزان (الطردي - العكسي)","options":["العكسي","الطردي"],"correct":0},{"id":"g12_e1_q5_a_1_c5","cell":true,"text":"زيادة تركيز المواد المتفاعلة · (2) التأثير على موضع الاتزان (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0},{"id":"g12_e1_q5_a_1_c6","cell":true,"text":"زيادة الضغط · (2) التأثير على موضع الاتزان (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0}]},{"partTitle":"(ب): أكمل الجدول التالي الذي يوضح العلاقة بين ضغط كمية معينة من غاز ما ودرجة حرارته المطلقة عند ثبوت الحجم، ثم أجب عما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>م\u003c/th>\u003cth>T\u003c/th>\u003cth>P\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>1\u003c/td>\u003ctd>\u003cspan class=\"chem\">200 K\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">100 kPa\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>2\u003c/td>\u003ctd>\u003cspan class=\"chem\">400 K\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">200 kPa\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>3\u003c/td>\u003ctd>\u003cspan class=\"chem\">100 K\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"e12_1_q5_b_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"e12_1_q5_b_1_c1","cell":true,"text":"P · 3 / 100 K","options":["50 kPa","100 kPa","200 kPa"],"correct":0},{"id":"e12_1_q5_b_1","text":"(1) احسب قيمة المقدار الثابت (\u003cspan class='chem'>K\u003c/span>):\u003cbr>(2) اكتب العلاقة الرياضية لهذا القانون:\u003cbr>(3) ارسم علاقة بيانية بين الضغط ودرجة الحرارة المطلقة (يمكنك إرفاق صورة للرسم أدناه):","correct":0,"options":["K = P / T = 100 / 200 = 0.5\n(2) P1 / T1 = P2 / T2 (أو P / T = K)\n(3) خط مستقيم يمر بنقطة الأصل (0,0) يربط بين T على المحور الأفقي و P على المحور الرأسي.","(1) القيمة الناقصة = 50 kPa | K = P / T = 100 / 200 = 1\n(2) P1 / T1 = P2 / T2 (أو P / T = K)\n(3) خط مستقيم يمر بنقطة الأصل (0,0) يربط بين T على المحور الأفقي و P على المحور الرأسي.","(1) القيمة الناقصة = 50 kPa | K = P / T = 100 / 200 = 0.25\n(2) P1 / T1 = P2 / T2 (أو P / T = K)\n(3) خط مستقيم يمر بنقطة الأصل (0,0) يربط بين T على المحور الأفقي و P على المحور الرأسي."]}]}]},{"id":"g12_e1_q6","title":"السؤال السادس:","parts":[{"partTitle":"(أ): علل لكل مما يلي تعليلا علمياً سليماً:","type":"essay","items":[{"id":"g12_e1_q6_a_1","text":"(1) للغاز ضغط على جدران الإناء الحاوي لها.","correct":0,"options":["بسبب التصادمات المستمرة بين جسيمات الغاز وجدران الإناء الحاوي لها.","لأن المواد الصلبة تركيزها ثابت ويساوي الواحد.","لأن ذرات الهيدروجين الأربعة ترتبط بذرة الكربون بروابط قطبية ضعيفة لذلك فهي غير قابلة للتأين.","لأن حمض الهيدروكلوريك حمض قوي (تام التأين) وحمض الأسيتيك حمض ضعيف (غير تام التأين)، وبالتالي يكون تركيز [H3O+] في محلول HCl أكبر منه في محلول حمض الأسيتيك، والعلاقة بين [H3O+] و pH علاقة عكسية."]},{"id":"g12_e1_q6_a_2","text":"(2) تعبير ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) لا يشمل المواد الصلبة.","correct":0,"options":["لأن المواد الصلبة تركيزها ثابت ويساوي الواحد.","بسبب التصادمات المستمرة بين جسيمات الغاز وجدران الإناء الحاوي لها.","لأن ذرات الهيدروجين الأربعة ترتبط بذرة الكربون بروابط قطبية ضعيفة لذلك فهي غير قابلة للتأين.","لأن حمض الهيدروكلوريك حمض قوي (تام التأين) وحمض الأسيتيك حمض ضعيف (غير تام التأين)، وبالتالي يكون تركيز [H3O+] في محلول HCl أكبر منه في محلول حمض الأسيتيك، والعلاقة بين [H3O+] و pH علاقة عكسية."]},{"id":"g12_e1_q6_a_3","text":"(3) لا يُعتبر الميثان (\u003cspan class='chem'>CH\u003csub>4\u003c/sub>\u003c/span>) حمضا.","correct":0,"options":["لأن ذرات الهيدروجين الأربعة ترتبط بذرة الكربون بروابط قطبية ضعيفة لذلك فهي غير قابلة للتأين.","بسبب التصادمات المستمرة بين جسيمات الغاز وجدران الإناء الحاوي لها.","لأن المواد الصلبة تركيزها ثابت ويساوي الواحد.","لأن حمض الهيدروكلوريك حمض قوي (تام التأين) وحمض الأسيتيك حمض ضعيف (غير تام التأين)، وبالتالي يكون تركيز [H3O+] في محلول HCl أكبر منه في محلول حمض الأسيتيك، والعلاقة بين [H3O+] و pH علاقة عكسية."]},{"id":"g12_e1_q6_a_4","text":"(4) الأس الهيدروجيني لمحلول حمض الأسيتيك (\u003cspan class='chem'>CH\u003csub>3\u003c/sub>COOH\u003c/span>) أكبر من الأس الهيدروجيني لمحلول حمض الهيدروكلوريك (\u003cspan class='chem'>HCl\u003c/span>) المساوي له في التركيز.","correct":0,"options":["لأن حمض الهيدروكلوريك حمض قوي (تام التأين) وحمض الأسيتيك حمض ضعيف (غير تام التأين)، وبالتالي يكون تركيز [H3O+] في محلول HCl أكبر منه في محلول حمض الأسيتيك، والعلاقة بين [H3O+] و pH علاقة عكسية.","لأن ذرات الهيدروجين الأربعة ترتبط بذرة الكربون بروابط قطبية ضعيفة لذلك فهي غير قابلة للتأين.","بسبب التصادمات المستمرة بين جسيمات الغاز وجدران الإناء الحاوي لها.","لأن المواد الصلبة تركيزها ثابت ويساوي الواحد."]}]},{"partTitle":"(ب): أكمل الفراغات في الجدول التالي بما يناسبها:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>م\u003c/th>\u003cth>اسم المركب\u003c/th>\u003cth>صيغة المركب\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>1\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q6_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">H\u003csub>3\u003c/sub>PO\u003csub>3\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>2\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q6_b_1_c2\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">Ba(OH)\u003csub>2\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>3\u003c/td>\u003ctd>كلوريد الفضة\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q6_b_1_c3\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>4\u003c/td>\u003ctd>هيدروكسيد البوتاسيوم\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e1_q6_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e1_q6_b_1_c1","cell":true,"text":"اسم المركب · 1 / H3PO3","options":["حمض الفوسفوروز","هيدروكسيد الباريوم","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0},{"id":"g12_e1_q6_b_1_c2","cell":true,"text":"اسم المركب · 2 / Ba(OH)2","options":["هيدروكسيد الباريوم","حمض الفوسفوروز","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0},{"id":"g12_e1_q6_b_1_c3","cell":true,"text":"صيغة المركب · 3 / كلوريد الفضة","options":["AgCl","KOH","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e1_q6_b_1_c4","cell":true,"text":"صيغة المركب · 4 / هيدروكسيد البوتاسيوم","options":["KOH","AgCl","Mg₃N₂","NH₃"],"correct":0}]}]}],"optional":true}]},{"id":"g12_exam_2","tabTitle":"2) امتحان 2023 - 2024م","header":{"country":"دولة الكويت - وزارة التربية - التوجيه الفني العام للعلوم","title":"امتحان الفترة الدراسية الأولى - للعام الدراسي 2023 - 2024م","subject":"المجال الدراسي: الكيمياء للصف الثاني عشر | الزمن: (ساعتان)","note":"عدد الصفحات (7)"},"sections":[{"banner":"أولاً: الأسئلة الموضوعية (إجبارية) (22 درجة)","subBanner":"","questions":[{"id":"g12_e2_q1","title":"السؤال الأول:","parts":[{"partTitle":"(أ): ضع علامة (√) بين القوسين أمام الإجابة الصحيحة التي تكمل كلا من الجمل التالية:","type":"mcq","items":[{"id":"g12_e2_q1_a_1","text":"(1) عندما يقل حجم كمية معينة من الغاز إلى النصف عند ثبوت درجة الحرارة، فإن ضغط الغاز:","options":["يزيد إلى الضعف","لا يتغير","يقل إلى النصف","يقل إلى الربع"],"correct":0},{"id":"g12_e2_q1_a_2","text":"(2) أقل درجة حرارة عندها يساوي متوسط الطاقة الحركية لجسيمات الغاز صفرًا هي:","options":["\u003cspan class='chem'>273 °C\u003c/span>","\u003cspan class='chem'>100 K\u003c/span>","\u003cspan class='chem'>-273 °C\u003c/span>","\u003cspan class='chem'>0 °C\u003c/span>"],"correct":2},{"id":"g12_e2_q1_a_3","text":"(3) الكربون (الفحم) لا يتفاعل بسرعة مع أكسجين الهواء الجوي في درجة حرارة الغرفة لأن:","options":["الأكسجين يكون في الحالة الغازية والكربون (الفحم) يكون في الحالة الصلبة.","غاز الأكسجين لا يتصادم مع الكربون (الفحم) الصلب.","كمية الأكسجين غير كافية دائمًا للتفاعل.","التصادمات بين جزيئات الأكسجين والكربون (الفحم) غير فعالة وغير نشطة."],"correct":3},{"id":"g12_e2_q1_a_4","text":"(4) إذا كانت قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) لتفاعل عكوس متزن تساوي (\u003cspan class='chem'>1.5 × 10\u003csup>-10\u003c/sup>\u003c/span>) فإن هذا يدل على أن:","options":["عند الاتزان، سرعة التفاعل في الاتجاه الطردي أكبر من سرعة التفاعل في الاتجاه العكسي.","التفاعل يسير باتجاه تكوين كميات كبيرة من المواد الناتجة.","موضع الاتزان يقع باتجاه تكوين المواد المتفاعلة.","عند الاتزان، سرعة التفاعل في الاتجاه العكسي أكبر من سرعة التفاعل في الاتجاه الطردي."],"correct":2},{"id":"g12_e2_q1_a_5","text":"(5) الصيغة الكيميائية للحمض المرافق للماء هي:","options":["\u003cspan class='chem'>O\u003csup>2-\u003c/sup>\u003c/span>","\u003cspan class='chem'>H\u003csub>2\u003c/sub>O\u003c/span>","\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>","\u003cspan class='chem'>H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>"],"correct":3},{"id":"g12_e2_q1_a_6","text":"(6) في محلول حمض النيتريك (\u003cspan class='chem'>HNO\u003csub>3\u003c/sub>\u003c/span>) الذي درجة حرارته (\u003cspan class='chem'>25°C\u003c/span>) يكون:","options":["تركيز كاتيون الهيدرونيوم (\u003cspan class='chem'>H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>) أكبر من (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup> M\u003c/span>)","تركيز كاتيون الهيدرونيوم (\u003cspan class='chem'>H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>) أقل من (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup> M\u003c/span>)","تركيز أنيون الهيدروكسيد (\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>) أكبر من (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup> M\u003c/span>)","تركيز كاتيون الهيدرونيوم (\u003cspan class='chem'>H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>) يساوي (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup> M\u003c/span>)"],"correct":0}]},{"partTitle":"(ب): أكتب كلمة (صحيحة) بين القوسين المقابلين للعبارة الصحيحة وكلمة (خطأ) بين القوسين المقابلين للعبارة الخطأ في كل مما يلي:","type":"mcq","items":[{"id":"g12_e2_q1_b_1","text":"(1) يشغل (\u003cspan class='chem'>0.25 mol\u003c/span>) من غاز الهيدروجين في الظروف القياسية حجمًا قدره (\u003cspan class='chem'>5.6 L\u003c/span>).","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e2_q1_b_2","text":"(2) تحدث التفاعلات الكيميائية جميعها بالسرعة نفسها عند الظروف نفسها.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e2_q1_b_3","text":"(3) الإنزيمات مواد محفزة حيوية تُسرع من التفاعلات بإيجاد آلية ذات حاجز طاقة تنشيط أكبر.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e2_q1_b_4","text":"(4) أكاسيد الفلزات القلوية تتفاعل مع الماء وتكون محاليل قاعدية.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e2_q1_b_5","text":"(5) يُعتبر حمض الكربونيك (\u003cspan class='chem'>H\u003csub>2\u003c/sub>CO\u003csub>3\u003c/sub>\u003c/span>) حمض ثنائي البروتون.","options":["صحيحة","خطأ"],"correct":0}]}]},{"id":"g12_e2_q2","title":"السؤال الثاني:","parts":[{"partTitle":"(أ): اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:","type":"short_text","items":[{"id":"g12_e2_q2_a_1","text":"(1) يتناسب حجم كمية من الغاز تناسبًا طرديًا مع درجة حرارته المطلقة بالكلفن عند ثبات الضغط وكمية الغاز.","correct":0,"options":["قانون تشارلز","الضغط الجزئي","نظرية التصادم","حمض لويس"]},{"id":"g12_e2_q2_a_2","text":"(2) الضغط الناتج عن أحد مكونات خليط غازي إذا شغل حجمًا مساويًا لحجم الخليط عند درجة الحرارة نفسها.","correct":0,"options":["الضغط الجزئي","قانون تشارلز","نظرية التصادم","حمض لويس"]},{"id":"g12_e2_q2_a_3","text":"(3) الذرات والأيونات والجزيئات يمكن أن تتفاعل وتكون نواتج عندما يصطدم بعضها ببعض، بطاقة حركية كافية في الاتجاه الصحيح.","correct":0,"options":["نظرية التصادم","قانون تشارلز","الضغط الجزئي","حمض لويس"]},{"id":"g12_e2_q2_a_4","text":"(4) المادة التي لديها القدرة على استقبال زوج أو أكثر من الإلكترونات لتكون رابطة تساهمية.","correct":0,"options":["حمض لويس","قانون تشارلز","الضغط الجزئي","نظرية التصادم"]},{"id":"g12_e2_q2_a_5","text":"(5) القيمة السالبة للوغاريتم العشري لتركيز أنيون الهيدروكسيد (\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>).","correct":0,"options":["الأس الهيدروكسيدي أو (pOH)","نظرية التصادم","الضغط الجزئي","قانون تشارلز"]}]},{"partTitle":"(ب): املأ الفراغات في الجمل والمعادلات التالية بما يناسبها علميا:","type":"short_text","items":[{"id":"g12_e2_q2_b_1","text":"(1) عينة من غاز الهيدروجين موضوعة في إناء حديد حجمه ثابت تحت ضغط (\u003cspan class='chem'>151.95 kPa\u003c/span>) وعند درجة حرارة (\u003cspan class='chem'>303 K\u003c/span>)، فإذا أصبح ضغطها (\u003cspan class='chem'>227.95 kPa\u003c/span>)، فإن درجة حرارتها تصبح ................. \u003cspan class='chem'>K\u003c/span>.","correct":0,"options":["454.54 K","227.27 K","909.08 K","681.81 K"]},{"id":"g12_e2_q2_b_2","text":"(2) عدد الجسيمات الموجودة في (\u003cspan class='chem'>2 L\u003c/span>) من غاز الهيدروجين ................. عدد الجسيمات الموجودة في (\u003cspan class='chem'>2 L\u003c/span>) من غاز الأكسجين عند نفس الظروف من الضغط ودرجة الحرارة.","correct":0,"options":["يساوي","أكبر من","أقل من"]},{"id":"g12_e2_q2_b_3","text":"(3) في النظام المتزن التالي: \u003cspan class='chem'>CO\u003csub>(g)\u003c/sub> + 2H\u003csub>2(g)\u003c/sub> ⇌ CH\u003csub>3\u003c/sub>OH\u003csub>(g)\u003c/sub>\u003c/span> يزداد إنتاج الميثانول الناتج عند ................. تركيز الهيدروجين.","correct":0,"options":["زيادة","انخفاض","ثبات"]},{"id":"g12_e2_q2_b_4","text":"(4) قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) تتغير بتغير .................","correct":0,"options":["درجة الحرارة أو (T)","454.54 K","يساوي","زيادة"]},{"id":"g12_e2_q2_b_5","text":"(5) المركبات التي تتأين لتعطي كاتيونات الهيدروجين في المحلول المائي تعتبر ................. حسب مفهوم أرهينيوس.","correct":0,"options":["أحماض","زيادة","يساوي","454.54 K"]},{"id":"g12_e2_q2_b_6","text":"(6) في المحاليل المتعادلة، تركيز كاتيون الهيدرونيوم ................. تركيز أنيون الهيدروكسيد.","correct":0,"options":["يساوي","أكبر من","أقل من"]}]}]}],"optional":false},{"banner":"ثانيا: الأسئلة المقالية","subBanner":"(المطلوب الإجابة عن ثلاث أسئلة كاملة بجميع فروعها)","questions":[{"id":"g12_e2_q3","title":"السؤال الثالث:","parts":[{"partTitle":"(أ): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e2_q3_a_1","text":"عينة من غاز الكلور تشغل حجمًا قدره (\u003cspan class='chem'>18 L\u003c/span>) عند درجة حرارة (\u003cspan class='chem'>18°C\u003c/span>) وتحت ضغط (\u003cspan class='chem'>101.3 kPa\u003c/span>). والمطلوب: احسب حجم هذه العينة من الغاز عند درجة حرارة (\u003cspan class='chem'>237°C\u003c/span>) وتحت ضغط (\u003cspan class='chem'>50.65 kPa\u003c/span>).","correct":0,"options":["T1 = 18 + 273 = 291 K | T2 = 237 + 273 = 510 K (في نموذج الإجابة: T2 = 237 K → V2 = 29.319 L، وبالتحويل للكلفن 510 K → V2 = 63.09 L)","T1 = 18 + 273 = 291 K | T2 = 237 + 273 = 510 K (في نموذج الإجابة: T2 = 237 K → V2 = 29.319 L، وبالتحويل للكلفن 510 K → V2 = 126.18 L)","T1 = 18 + 273 = 291 K | T2 = 237 + 273 = 510 K (في نموذج الإجابة: T2 = 237 K → V2 = 29.319 L، وبالتحويل للكلفن 510 K → V2 = 31.545 L)"]}]},{"partTitle":"(ب): علل لما يلي تعليلا علمياً صحيحاً:","type":"essay","items":[{"id":"g12_e2_q3_b_1","text":"(1) للغازات قدرة عالية على الانتشار.","correct":0,"options":["لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها.","لأن التفاعل يحدث في اتجاه واحد حتى يكتمل ولا تستطيع المواد الناتجة أن تتحد بعضها مع بعض لتكوين المواد المتفاعلة مرة أخرى.","لأن له القدرة على استقبال بروتون فقط من الماء: NO2- + H2O ⇌ HNO2 + OH-","لأنه يحتوي على ذرة هيدروجين واحدة قابلة للتأين وهي المرتبطة بذرة الأكسجين ذات السالبية الكهربائية العالية (O-H)، أما ذرات الهيدروجين الثلاث المرتبطة بالكربون فغير قابلة للتأين."]},{"id":"g12_e2_q3_b_2","text":"(2) التفاعل التالي: \u003cspan class='chem'>AgNO\u003csub>3(aq)\u003c/sub> + NaCl\u003csub>(aq)\u003c/sub> → AgCl\u003csub>(s)\u003c/sub> + NaNO\u003csub>3(aq)\u003c/sub>\u003c/span> لا يُعتبر من التفاعلات العكوسة.","correct":0,"options":["لأن التفاعل يحدث في اتجاه واحد حتى يكتمل ولا تستطيع المواد الناتجة أن تتحد بعضها مع بعض لتكوين المواد المتفاعلة مرة أخرى.","لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها.","لأن له القدرة على استقبال بروتون فقط من الماء: NO2- + H2O ⇌ HNO2 + OH-","لأنه يحتوي على ذرة هيدروجين واحدة قابلة للتأين وهي المرتبطة بذرة الأكسجين ذات السالبية الكهربائية العالية (O-H)، أما ذرات الهيدروجين الثلاث المرتبطة بالكربون فغير قابلة للتأين."]},{"id":"g12_e2_q3_b_3","text":"(3) حمض الأسيتيك (\u003cspan class='chem'>CH\u003csub>3\u003c/sub>COOH\u003c/span>) يُعتبر من الأحماض أحادية البروتون.","correct":0,"options":["لأنه يحتوي على ذرة هيدروجين واحدة قابلة للتأين وهي المرتبطة بذرة الأكسجين ذات السالبية الكهربائية العالية (O-H)، أما ذرات الهيدروجين الثلاث المرتبطة بالكربون فغير قابلة للتأين.","لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها.","لأن التفاعل يحدث في اتجاه واحد حتى يكتمل ولا تستطيع المواد الناتجة أن تتحد بعضها مع بعض لتكوين المواد المتفاعلة مرة أخرى.","لأن له القدرة على استقبال بروتون فقط من الماء: NO2- + H2O ⇌ HNO2 + OH-"]},{"id":"g12_e2_q3_b_4","text":"(4) يسلك أنيون النيتريت (\u003cspan class='chem'>NO\u003csub>2\u003c/sub>\u003csup>-\u003c/sup>\u003c/span>) كقاعدة فقط حسب نظرية برونستد - لوري.","correct":0,"options":["لأن له القدرة على استقبال بروتون فقط من الماء: NO2- + H2O ⇌ HNO2 + OH-","لأن التفاعل يحدث في اتجاه واحد حتى يكتمل ولا تستطيع المواد الناتجة أن تتحد بعضها مع بعض لتكوين المواد المتفاعلة مرة أخرى.","لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها.","لأنه يحتوي على ذرة هيدروجين واحدة قابلة للتأين وهي المرتبطة بذرة الأكسجين ذات السالبية الكهربائية العالية (O-H)، أما ذرات الهيدروجين الثلاث المرتبطة بالكربون فغير قابلة للتأين."]}]}]},{"id":"g12_e2_q4","title":"السؤال الرابع:","parts":[{"partTitle":"(أ): ادرس التفاعلات الكيميائية العكوسة في الجدول التالي عند (\u003cspan class='chem'>25°C\u003c/span>) ثم أكمل المطلوب:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">PCl\u003csub>5(g)\u003c/sub> + Heat ⇌ PCl\u003csub>3(g)\u003c/sub> + Cl\u003csub>2(g)\u003c/sub>\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">N\u003csub>2(g)\u003c/sub> + 3H\u003csub>2(g)\u003c/sub> ⇌ 2NH\u003csub>3(g)\u003c/sub> + Heat\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>تعبير ثابت الاتزان\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>عند زيادة درجة الحرارة على النظام المتزن، يختل الاتزان ويسير بالاتجاه (الطردي - العكسي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>عند زيادة الضغط على النظام المتزن يختل الاتزان ويسير بالاتجاه: (الطردي - العكسي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q4_a_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e2_q4_a_1_c1","cell":true,"text":"PCl5(g) + Heat ⇌ PCl3(g) + Cl2(g) · تعبير ثابت الاتزان","options":["[PCl₃][Cl₂]/[PCl₅]","[NH₃]²/([N₂][H₂]³)","الطردي","العكسي"],"correct":0},{"id":"g12_e2_q4_a_1_c2","cell":true,"text":"N2(g) + 3H2(g) ⇌ 2NH3(g) + Heat · تعبير ثابت الاتزان","options":["[NH₃]²/([N₂][H₂]³)","[PCl₃][Cl₂]/[PCl₅]","الطردي","العكسي"],"correct":0},{"id":"g12_e2_q4_a_1_c3","cell":true,"text":"PCl5(g) + Heat ⇌ PCl3(g) + Cl2(g) · عند زيادة درجة الحرارة على النظام المتزن، يختل الاتزان ويسير بالاتجاه (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0},{"id":"g12_e2_q4_a_1_c4","cell":true,"text":"N2(g) + 3H2(g) ⇌ 2NH3(g) + Heat · عند زيادة درجة الحرارة على النظام المتزن، يختل الاتزان ويسير بالاتجاه (الطردي - العكسي)","options":["العكسي","الطردي"],"correct":0},{"id":"g12_e2_q4_a_1_c5","cell":true,"text":"PCl5(g) + Heat ⇌ PCl3(g) + Cl2(g) · عند زيادة الضغط على النظام المتزن يختل الاتزان ويسير بالاتجاه: (الطردي - العكسي)","options":["العكسي","الطردي"],"correct":0},{"id":"g12_e2_q4_a_1_c6","cell":true,"text":"N2(g) + 3H2(g) ⇌ 2NH3(g) + Heat · عند زيادة الضغط على النظام المتزن يختل الاتزان ويسير بالاتجاه: (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0}]},{"partTitle":"(ب): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e2_q4_b_1","text":"محلول لحمض الكبريتيك (\u003cspan class='chem'>H\u003csub>2\u003c/sub>SO\u003csub>4\u003c/sub>\u003c/span>) تركيزه (\u003cspan class='chem'>0.05 M\u003c/span>) عند (\u003cspan class='chem'>25°C\u003c/span>):\u003cbr>\u003cspan class='chem'>H\u003csub>2\u003c/sub>SO\u003csub>4\u003c/sub> → 2H\u003csup>+\u003c/sup> + SO\u003csub>4\u003c/sub>\u003csup>2-\u003c/sup>\u003c/span>\u003cbr>المطلوب حساب:\u003cbr>(1) تركيز كاتيون الهيدرونيوم في المحلول:\u003cbr>(2) قيمة الأس الهيدروجيني (\u003cspan class='chem'>pH\u003c/span>) لهذا المحلول:\u003cbr>(3) تركيز أنيون الهيدروكسيد في المحلول:\u003cbr>(4) قيمة الأس الهيدروكسيدي (\u003cspan class='chem'>pOH\u003c/span>) لهذا المحلول:","correct":0,"options":["(1) [H3O+] = 2 × 0.05 = 0.1 M\n(2) pH = -log(0.1) = 1\n(3) [OH-] = 1×10^-14 / 0.1 = 1 × 10^-13 M\n(4) pOH = 14 - 1 = 13","(1) [H3O+] = 2 × 0.05 = 0.1 M\n(2) pH = -log(0.1) = 1\n(3) [OH-] = 1×10^-14 / 0.1 = 1 × 10^-13 M\n(4) pOH = 14 - 1 = 26","(1) [H3O+] = 2 × 0.05 = 0.1 M\n(2) pH = -log(0.1) = 1\n(3) [OH-] = 1×10^-14 / 0.1 = 1 × 10^-13 M\n(4) pOH = 14 - 1 = 6.5"]}]}]},{"id":"g12_e2_q5","title":"السؤال الخامس:","parts":[{"partTitle":"(أ): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e2_q5_a_1","text":"أذيبت كمية من غاز الأمونيا في الماء وتُرك المحلول حتى حدث الاتزان التالي:\u003cbr>\u003cspan class='chem'>NH\u003csub>3(aq)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub> ⇌ NH\u003csub>4\u003c/sub>\u003csup>+\u003c/sup>\u003csub>(aq)\u003c/sub> + OH\u003csup>-\u003c/sup>\u003csub>(aq)\u003c/sub>\u003c/span>\u003cbr>وعند الاتزان وجد أن تركيز أنيون الهيدروكسيد يساوي (\u003cspan class='chem'>0.002 M\u003c/span>) وتركيز الأمونيا يساوي (\u003cspan class='chem'>0.016 M\u003c/span>). احسب قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) لهذا التفاعل.","correct":0,"options":["[NH4+] = [OH-] = 0.002 M\nKeq = (0.002 × 0.002) / 0.016 = 2.5 × 10^-4","[NH4+] = [OH-] = 0.002 M\nKeq = (0.002 × 0.002) / 0.016 = 5 × 10^-4","[NH4+] = [OH-] = 0.002 M\nKeq = (0.002 × 0.002) / 0.016 = 1.25 × 10^-4"]}]},{"partTitle":"(ب): أكمل الفراغات في الجدول التالي بما يناسبها:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>م\u003c/th>\u003cth>صيغة المركب\u003c/th>\u003cth>اسم المركب\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>1\u003c/td>\u003ctd>\u003cspan class=\"chem\">HBr\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>2\u003c/td>\u003ctd>\u003cspan class=\"chem\">LiOH\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>3\u003c/td>\u003ctd>\u003cspan class=\"chem\">HClO\u003csub>4\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c3\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>4\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c4\">…\u003c/span>\u003c/td>\u003ctd>حمض الكبريتوز\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>5\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c5\">…\u003c/span>\u003c/td>\u003ctd>حمض الفوسفوريك\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>6\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q5_b_1_c6\">…\u003c/span>\u003c/td>\u003ctd>هيدروكسيد الألومنيوم\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e2_q5_b_1_c1","cell":true,"text":"اسم المركب · 1 / HBr","options":["حمض الهيدروبروميك","هيدروكسيد الليثيوم","حمض البيركلوريك","كلوريد الليثيوم"],"correct":0},{"id":"g12_e2_q5_b_1_c2","cell":true,"text":"اسم المركب · 2 / LiOH","options":["هيدروكسيد الليثيوم","حمض الهيدروبروميك","حمض البيركلوريك","كلوريد الليثيوم"],"correct":0},{"id":"g12_e2_q5_b_1_c3","cell":true,"text":"اسم المركب · 3 / HClO4","options":["حمض البيركلوريك","حمض الهيدروبروميك","هيدروكسيد الليثيوم","كلوريد الليثيوم"],"correct":0},{"id":"g12_e2_q5_b_1_c4","cell":true,"text":"صيغة المركب · 4 / حمض الكبريتوز","options":["H₂SO₃","H₃PO₄","Al(OH)₃","Mg₃N₂"],"correct":0},{"id":"g12_e2_q5_b_1_c5","cell":true,"text":"صيغة المركب · 5 / حمض الفوسفوريك","options":["H₃PO₄","H₂SO₃","Al(OH)₃","Mg₃N₂"],"correct":0},{"id":"g12_e2_q5_b_1_c6","cell":true,"text":"صيغة المركب · 6 / هيدروكسيد الألومنيوم","options":["Al(OH)₃","H₂SO₃","H₃PO₄","Mg₃N₂"],"correct":0}]}]},{"id":"g12_e2_q6","title":"السؤال السادس:","parts":[{"partTitle":"(أ): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e2_q6_a_1","text":"غاز النيتروجين الموجود في إناء حجمه (\u003cspan class='chem'>1.5 L\u003c/span>) وتحت ضغط (\u003cspan class='chem'>96.25 kPa\u003c/span>) وعند درجة حرارة (\u003cspan class='chem'>0°C\u003c/span>) علمًا بأن (\u003cspan class='chem'>N = 14\u003c/span>) و(\u003cspan class='chem'>R = 8.31\u003c/span>).\u003cbr>المطلوب: احسب كتلة الغاز.","correct":0,"options":["T = 273 K | n = (96.25 × 1.5) / (8.31 × 273) = 0.0636 mol\nMwt(N2) = 28 g/mol → ms = 0.0636 × 28 = 1.78 g","T = 273 K | n = (96.25 × 1.5) / (8.31 × 273) = 0.0636 mol\nMwt(N2) = 28 g/mol → ms = 0.0636 × 28 = 3.56 g","T = 273 K | n = (96.25 × 1.5) / (8.31 × 273) = 0.0636 mol\nMwt(N2) = 28 g/mol → ms = 0.0636 × 28 = 0.89 g"]}]},{"partTitle":"(ب): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>الغاز المثالي\u003c/th>\u003cth>الغاز الحقيقي\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) احتمال الإسالة بالضغط والتبريد (يمكن - لا يمكن)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>حمض برونستد - لوري\u003c/th>\u003cth>قاعدة برونستد - لوري\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) من خلال التفاعل التالي: \u003cspan class=\"chem\">NH\u003csub>4\u003c/sub>\u003csup>+\u003c/sup>\u003csub>(aq)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub> ⇌ H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003csub>(aq)\u003c/sub> + NH\u003csub>3(g)\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">pOH = 3\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">pOH = 10\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(3) نوع المحلول عند (\u003cspan class=\"chem\">25°C\u003c/span>): (حمضي - قلوي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e2_q6_b_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e2_q6_b_1_c1","cell":true,"text":"الغاز المثالي · (1) احتمال الإسالة بالضغط والتبريد (يمكن - لا يمكن)","options":["لا يمكن","يمكن"],"correct":0},{"id":"g12_e2_q6_b_1_c2","cell":true,"text":"الغاز الحقيقي · (1) احتمال الإسالة بالضغط والتبريد (يمكن - لا يمكن)","options":["يمكن","لا يمكن"],"correct":0},{"id":"g12_e2_q6_b_1_c3","cell":true,"text":"حمض برونستد - لوري · (2) من خلال التفاعل التالي: NH4+(aq) + H2O(l) ⇌ H3O+(aq) + NH3(g)","options":["NH₄⁺ (أو H₃O⁺)","H₂O (أو NH₃)"],"correct":0},{"id":"g12_e2_q6_b_1_c4","cell":true,"text":"قاعدة برونستد - لوري · (2) من خلال التفاعل التالي: NH4+(aq) + H2O(l) ⇌ H3O+(aq) + NH3(g)","options":["H₂O (أو NH₃)","NH₄⁺ (أو H₃O⁺)"],"correct":0},{"id":"g12_e2_q6_b_1_c5","cell":true,"text":"pOH = 3 · (3) نوع المحلول عند (25°C): (حمضي - قلوي)","options":["قلوي","حمضي","متعادل"],"correct":0},{"id":"g12_e2_q6_b_1_c6","cell":true,"text":"pOH = 10 · (3) نوع المحلول عند (25°C): (حمضي - قلوي)","options":["حمضي","قلوي","متعادل"],"correct":0}]}]}],"optional":true}]},{"id":"g12_exam_3","tabTitle":"3) امتحان 2022 - 2023م","header":{"country":"دولة الكويت - وزارة التربية - التوجيه الفني العام للعلوم","title":"امتحان الفترة الدراسية الأولى - للعام الدراسي 2022 - 2023م","subject":"المجال الدراسي: كيمياء للصف الثاني عشر - الزمن (ساعتان)","note":"[الأسئلة في (7) صفحات]"},"sections":[{"banner":"أولاً: الأسئلة الموضوعية (إجبارية) (20 درجة)","subBanner":"","questions":[{"id":"g12_e3_q1","title":"السؤال الأول:","parts":[{"partTitle":"(أ): ضع علامة (√) بين القوسين أمام الإجابة الصحيحة التي تكمل كلا من الجمل التالية:","type":"mcq","items":[{"id":"g12_e3_q1_a_1","text":"(1) عند ثبات درجة الحرارة، بزيادة الضغط الواقع على كمية معينة من الغاز إلى الضعف فإن حجمها:","options":["يزيد إلى الضعف","يزيد إلى ثلاث أضعاف","يقل إلى النصف","يقل إلى الربع"],"correct":2},{"id":"g12_e3_q1_a_2","text":"(2) الحجم الذي يشغله (\u003cspan class='chem'>0.25 mol\u003c/span>) من غاز النيون (\u003cspan class='chem'>Ne\u003c/span>) عند الظروف القياسية من الضغط ودرجة الحرارة (\u003cspan class='chem'>STP\u003c/span>):","options":["\u003cspan class='chem'>0.25 L\u003c/span>","\u003cspan class='chem'>5.6 L\u003c/span>","\u003cspan class='chem'>11.2 L\u003c/span>","\u003cspan class='chem'>22.4 L\u003c/span>"],"correct":1},{"id":"g12_e3_q1_a_3","text":"(3) تعمل المادة المحفزة على:","options":["زيادة سرعة التفاعل مع استهلاك المادة المحفزة.","إيجاد آلية بديلة ذات طاقة تنشيط أكبر.","تقليل سرعة التفاعل مع استهلاك المادة المحفزة.","إيجاد آلية بديلة ذات طاقة تنشيط أقل."],"correct":3},{"id":"g12_e3_q1_a_4","text":"(4) الصيغة الكيميائية للقاعدة المرافقة للماء هي:","options":["\u003cspan class='chem'>H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>","\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>","\u003cspan class='chem'>H\u003csub>2\u003c/sub>O\u003c/span>","\u003cspan class='chem'>O\u003csup>2-\u003c/sup>\u003c/span>"],"correct":1},{"id":"g12_e3_q1_a_5","text":"(5) أضعف الأحماض التالية المتساوية التركيز وعند نفس درجة الحرارة:","options":["حمض الفورميك (\u003cspan class='chem'>K\u003csub>a\u003c/sub> = 1.8 × 10\u003csup>-4\u003c/sup>\u003c/span>)","حمض الأسيتيك (\u003cspan class='chem'>K\u003csub>a\u003c/sub> = 1.8 × 10\u003csup>-5\u003c/sup>\u003c/span>)","حمض الهيدروفلوريك (\u003cspan class='chem'>K\u003csub>a\u003c/sub> = 6.7 × 10\u003csup>-5\u003c/sup>\u003c/span>)","حمض الهيدروسيانيك (\u003cspan class='chem'>K\u003csub>a\u003c/sub> = 7 × 10\u003csup>-11\u003c/sup>\u003c/span>)"],"correct":3}]},{"partTitle":"(ب): أكتب كلمة (صحيحة) بين القوسين المقابلين للعبارة الصحيحة وكلمة (خطأ) بين القوسين المقابلين للعبارة الخطأ في كل مما يلي:","type":"mcq","items":[{"id":"g12_e3_q1_b_1","text":"(1) يختلف سلوك الغاز الحقيقي عن سلوك الغاز المثالي في إمكانية إسالة الحقيقي بالتبريد والضغط.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e3_q1_b_2","text":"(2) غبار الفحم المعلق في هواء المناجم أخطر من كتل الفحم الكبيرة على العمال.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e3_q1_b_3","text":"(3) تتغير قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) بتغيّر تركيز المواد المتفاعلة والناتجة عن التفاعل الكيميائي.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e3_q1_b_4","text":"(4) قواعد لويس لها القدرة على منح البروتونات عند تفاعلها مع مادة أخرى.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e3_q1_b_5","text":"(5) يحتوي المحلول المائي لحمض الأسيتيك على كاتيونات الهيدرونيوم وأنيونات الأسيتات وجزيئات الحمض نفسه.","options":["صحيحة","خطأ"],"correct":0}]}]},{"id":"g12_e3_q2","title":"السؤال الثاني:","parts":[{"partTitle":"(أ): اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:","type":"short_text","items":[{"id":"g12_e3_q2_a_1","text":"(1) عند ثبات الحجم فإن ضغط كمية معينة من الغاز يتناسب طرديًا مع درجة حرارتها المطلقة.","correct":0,"options":["قانون جاي - لوساك","مبدأ لوشاتيلييه","فرضية أفوجادرو","قواعد أرهينيوس"]},{"id":"g12_e3_q2_a_2","text":"(2) الحجوم المتساوية من الغازات المختلفة عند درجة الحرارة والضغط نفسيهما تحتوي على أعداد متساوية من الجسيمات.","correct":0,"options":["فرضية أفوجادرو","قواعد أرهينيوس","مبدأ لوشاتيلييه","قانون جاي - لوساك"]},{"id":"g12_e3_q2_a_3","text":"(3) إذا حدث تغير في أحد العوامل التي تؤثر في نظام متزن ديناميكيًا، يُعدّل النظام نفسه إلى حالة اتزان جديدة بحيث يُبطل أو يُقلل من تأثير هذا التغير.","correct":0,"options":["مبدأ لوشاتيلييه","قواعد أرهينيوس","فرضية أفوجادرو","قانون جاي - لوساك"]},{"id":"g12_e3_q2_a_4","text":"(4) المركبات التي تتأين لتعطي أنيونات الهيدروكسيد (\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>) في المحلول المائي.","correct":0,"options":["قواعد أرهينيوس","فرضية أفوجادرو","مبدأ لوشاتيلييه","قانون جاي - لوساك"]},{"id":"g12_e3_q2_a_5","text":"(5) القيمة السالبة للوغاريتم العشري لتركيز كاتيون الهيدرونيوم.","correct":0,"options":["الأس الهيدروجيني أو (pH)","قانون جاي - لوساك","مبدأ لوشاتيلييه","قواعد أرهينيوس"]}]},{"partTitle":"(ب): املأ الفراغات في الجمل والمعادلات التالية بما يناسبها علميا:","type":"short_text","items":[{"id":"g12_e3_q2_b_1","text":"(1) إذا سمح للهواء بالخروج من إطار مطاطي لدراجة فإن الضغط داخل الإطار سوف .................","correct":0,"options":["يقل / ينخفض","زيادة","ثبات"]},{"id":"g12_e3_q2_b_2","text":"(2) الضغط الذي يمارسه (\u003cspan class='chem'>0.1 mol\u003c/span>) من غاز مثالي (\u003cspan class='chem'>R = 8.31\u003c/span>) محبوس في دورق حجمه (\u003cspan class='chem'>0.5 L\u003c/span>) عند درجة حرارة (\u003cspan class='chem'>25°C\u003c/span>) يعادل .................","correct":0,"options":["495.276 kPa","247.638 kPa","990.552 kPa","742.914 kPa"]},{"id":"g12_e3_q2_b_3","text":"(3) في النظام المتزن التالي: \u003cspan class='chem'>N\u003csub>2(g)\u003c/sub> + 3H\u003csub>2(g)\u003c/sub> ⇌ 2NH\u003csub>3(g)\u003c/sub>\u003c/span> عند تقليل حجم الوعاء، فإن ذلك يؤدي إلى إزاحة موضع الاتزان في اتجاه المواد .................","correct":0,"options":["الناتجة / الطردي / الأمونيا NH3","يقل / ينخفض","495.276 kPa","ثلاث (3)"]},{"id":"g12_e3_q2_b_4","text":"(4) عند ذوبان هيدروكسيد الصوديوم في الماء المقطر عند (\u003cspan class='chem'>25°C\u003c/span>)، فإن قيمة الأس الهيدروجيني للمحلول الناتج ................. (تزداد - تقل - لا تتغير).","correct":0,"options":["تزداد","انخفاض","ثبات"]},{"id":"g12_e3_q2_b_5","text":"(5) يتأين حمض الفوسفوريك (\u003cspan class='chem'>H\u003csub>3\u003c/sub>PO\u003csub>4\u003c/sub>\u003c/span>) على ................. مراحل.","correct":0,"options":["ثلاث (3)","اثنان","أربعة","واحد"]}]}]}],"optional":false},{"banner":"ثانيا: الأسئلة المقالية (إجبارية) (32 درجة)","subBanner":"","questions":[{"id":"g12_e3_q3","title":"السؤال الثالث:","parts":[{"partTitle":"(أ): علل لما يلي تعليلا علمياً صحيحاً:","type":"essay","items":[{"id":"g12_e3_q3_a_1","text":"(1) يأخذ الغاز شكل الوعاء الذي يحتويه.","correct":0,"options":["لأنه لا توجد قوى تنافر أو تجاذب بين جسيمات الغاز، وبالتالي يتحرك الغاز بحرية داخل الوعاء الذي يشغله وينتشر.","لأن ذرات الهيدروجين الأربع في الميثان مرتبطة بذرة الكربون بروابط قطبية ضعيفة غير قابلة للتأين.","لأنه بزيادة تركيز (KCl) يختل موضع الاتزان وحسب مبدأ لوشاتيلييه يتجه التفاعل بالاتجاه العكسي (نحو المتفاعلات) لتقليل الزيادة فتقل شدة اللون الأحمر.","التداخل جنباً إلى جنب للأفلاك الذرية (pz) يؤدي إلى عدم تمركز تام في نظام الروابط باي مما يؤدي إلى استقرار الجزيء."]},{"id":"g12_e3_q3_a_2","text":"(2) في النظام المتزن التالي: \u003cspan class='chem'>FeCl\u003csub>3(aq)\u003c/sub> + 3KSCN\u003csub>(aq)\u003c/sub> ⇌ Fe(SCN)\u003csub>3(aq)\u003c/sub> + 3KCl\u003csub>(aq)\u003c/sub>\u003c/span> (أحمر دموي) يقل تركيز \u003cspan class='chem'>Fe(SCN)\u003csub>3\u003c/sub>\u003c/span> (اللون الأحمر الدموي) عند إضافة المزيد من كلوريد البوتاسيوم (\u003cspan class='chem'>KCl\u003c/span>).","correct":0,"options":["لأنه بزيادة تركيز (KCl) يختل موضع الاتزان وحسب مبدأ لوشاتيلييه يتجه التفاعل بالاتجاه العكسي (نحو المتفاعلات) لتقليل الزيادة فتقل شدة اللون الأحمر.","لأنه لا توجد قوى تنافر أو تجاذب بين جسيمات الغاز، وبالتالي يتحرك الغاز بحرية داخل الوعاء الذي يشغله وينتشر.","لأن ذرات الهيدروجين الأربع في الميثان مرتبطة بذرة الكربون بروابط قطبية ضعيفة غير قابلة للتأين.","توجد بين جسيمات الغازات مسافات بينية كبيرة وعند حدوث تصادم للسيارة تمتص الوسادة الهوائية الطاقة الناتجة عن التصادم فتقترب جسيمات الغاز من بعضها."]},{"id":"g12_e3_q3_a_3","text":"(3) لا يُعتبر غاز الميثان (\u003cspan class='chem'>CH\u003csub>4\u003c/sub>\u003c/span>) حمضا.","correct":0,"options":["لأن ذرات الهيدروجين الأربع في الميثان مرتبطة بذرة الكربون بروابط قطبية ضعيفة غير قابلة للتأين.","لأنه لا توجد قوى تنافر أو تجاذب بين جسيمات الغاز، وبالتالي يتحرك الغاز بحرية داخل الوعاء الذي يشغله وينتشر.","لأنه بزيادة تركيز (KCl) يختل موضع الاتزان وحسب مبدأ لوشاتيلييه يتجه التفاعل بالاتجاه العكسي (نحو المتفاعلات) لتقليل الزيادة فتقل شدة اللون الأحمر.","لانعدام قوى التنافر بينهما وكل منهما مركبات غير قطبية (الأشياء المتشابهة تذوب بعضها مع بعض)."]}]},{"partTitle":"(ب): أكمل الجدول التالي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>م\u003c/th>\u003cth>صيغة المركب\u003c/th>\u003cth>اسم المركب\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>1\u003c/td>\u003ctd>\u003cspan class=\"chem\">HBr\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q3_b_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>2\u003c/td>\u003ctd>\u003cspan class=\"chem\">Mg(OH)\u003csub>2\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q3_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>3\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q3_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>حمض البيركلوريك\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>4\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q3_b_1_c4\">…\u003c/span>\u003c/td>\u003ctd>حمض الكبريتيك\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>5\u003c/td>\u003ctd>\u003cspan class=\"chem\">H\u003csub>2\u003c/sub>CO\u003csub>3\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q3_b_1_c5\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e3_q3_b_1_c1","cell":true,"text":"اسم المركب · 1 / HBr","options":["حمض الهيدروبروميك","هيدروكسيد المغنيسيوم","حمض الكربونيك","كلوريد الليثيوم"],"correct":0},{"id":"g12_e3_q3_b_1_c2","cell":true,"text":"اسم المركب · 2 / Mg(OH)2","options":["هيدروكسيد المغنيسيوم","حمض الهيدروبروميك","حمض الكربونيك","كلوريد الليثيوم"],"correct":0},{"id":"g12_e3_q3_b_1_c3","cell":true,"text":"صيغة المركب · 3 / حمض البيركلوريك","options":["HClO₄","H₂SO₄","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e3_q3_b_1_c4","cell":true,"text":"صيغة المركب · 4 / حمض الكبريتيك","options":["H₂SO₄","HClO₄","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e3_q3_b_1_c5","cell":true,"text":"اسم المركب · 5 / H2CO3","options":["حمض الكربونيك","حمض الهيدروبروميك","هيدروكسيد المغنيسيوم","كلوريد الليثيوم"],"correct":0}]},{"partTitle":"(ج): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e3_q3_c_1","text":"يشغل غاز عند ضغط (\u003cspan class='chem'>115 kPa\u003c/span>) ودرجة حرارة (\u003cspan class='chem'>25°C\u003c/span>) حجمًا يساوي (\u003cspan class='chem'>1000 mL\u003c/span>). وعند ارتفاع درجة الحرارة إلى (\u003cspan class='chem'>125°C\u003c/span>) يزداد ضغط الغاز إلى (\u003cspan class='chem'>605 kPa\u003c/span>).\u003cbr>احسب حجم الغاز في ظروف تغيّر درجة الحرارة والضغط؟","correct":0,"options":["T1 = 298 K | T2 = 398 K | V1 = 1 L\n(115 × 1) / 298 = (605 × V2) / 398 → V2 = 0.253 L (253.8 mL)","T1 = 298 K | T2 = 398 K | V1 = 1 L\n(115 × 1) / 298 = (605 × V2) / 398 → V2 = 0.506 L (253.8 mL)","T1 = 298 K | T2 = 398 K | V1 = 1 L\n(115 × 1) / 298 = (605 × V2) / 398 → V2 = 0.1265 L (253.8 mL)"]}]}]},{"id":"g12_e3_q4","title":"السؤال الرابع:","parts":[{"partTitle":"(أ): اقرأ الفقرة التالية ثم أكمل المطلوب:","type":"essay","diagram":"\u003cdiv style=\"text-align:right; margin-bottom:8px;\">\n                        وعاء مغلق حجمه (\u003cspan class=\"chem\">5 L\u003c/span>) يحتوي على الغازات التالية والتي لا تتفاعل مع بعضها البعض:\u003cbr>\n                        (\u003cspan class=\"chem\">0.5 mol\u003c/span>) من غاز \u003cspan class=\"chem\">A\u003c/span> ، (\u003cspan class=\"chem\">0.1 mol\u003c/span>) من غاز \u003cspan class=\"chem\">B\u003c/span> ، (\u003cspan class=\"chem\">0.6 mol\u003c/span>) من غاز \u003cspan class=\"chem\">C\u003c/span>\u003cbr>\n                        وذلك عند درجة حرارة (\u003cspan class=\"chem\">273 K\u003c/span>)، علما بأن (\u003cspan class=\"chem\">R = 8.31\u003c/span>).\n                      \u003c/div>\n                      \u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>الغاز\u003c/th>\u003cth>الضغط الجزئي للغاز\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan class=\"chem\">A\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q4_a_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan class=\"chem\">B\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q4_a_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan class=\"chem\">C\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q4_a_1_c3\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e3_q4_a_1_c1","cell":true,"text":"الضغط الجزئي للغاز · A","options":["226.86 kPa","45.37 kPa","272.23 kPa"],"correct":0},{"id":"g12_e3_q4_a_1_c2","cell":true,"text":"الضغط الجزئي للغاز · B","options":["45.37 kPa","226.86 kPa","272.23 kPa"],"correct":0},{"id":"g12_e3_q4_a_1_c3","cell":true,"text":"الضغط الجزئي للغاز · C","options":["272.23 kPa","226.86 kPa","45.37 kPa"],"correct":0},{"id":"g12_e3_q4_a_1","text":"المطلوب (2): في الوعاء الحاوي على الغازات الثلاثة عند ثبات الحجم ودرجة الحرارة، فإن الضغط الكلي (\u003cspan class='chem'>P\u003csub>T\u003c/sub>\u003c/span>) أكبر من (\u003cspan class='chem'>500 kPa\u003c/span>)، حدد مدى صحة العبارة مع التفسير؟ (صحيحة - خاطئة):","correct":0,"options":["صحيحة، لأن مجموع الضغوط الجزئية 544.46 kPa ويتجاوز 500 kPa.","غير صحيحة، لأن الضغط الكلي يساوي أكبر ضغط جزئي.","غير صحيحة، لأن الضغط الكلي يساوي متوسط الضغوط الجزئية."]}]},{"partTitle":"(ب): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e3_q4_b_1","text":"مخبار مدرج مغلق سعته (\u003cspan class='chem'>0.5 L\u003c/span>) يحتوي على غازي (\u003cspan class='chem'>SO\u003csub>2\u003c/sub> , O\u003csub>2\u003c/sub>\u003c/span>) وحدث الاتزان التالي:\u003cbr>\u003cspan class='chem'>2SO\u003csub>2(g)\u003c/sub> + O\u003csub>2(g)\u003c/sub> ⇌ 2SO\u003csub>3(g)\u003c/sub>\u003c/span>\u003cbr>وعند (\u003cspan class='chem'>25°C\u003c/span>) وجد أن عدد مولات المواد عند الاتزان كالآتي: (\u003cspan class='chem'>SO\u003csub>3\u003c/sub> = 0.04 mol\u003c/span>)، (\u003cspan class='chem'>SO\u003csub>2\u003c/sub> = 0.01 mol\u003c/span>)، (\u003cspan class='chem'>O\u003csub>2\u003c/sub> = 0.02 mol\u003c/span>).\u003cbr>احسب قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>).","correct":0,"options":["[SO3] = 0.08 M | [SO2] = 0.02 M | [O2] = 0.04 M\nKeq = (0.08)^2 / (0.04 × (0.02)^2) = 400","[SO3] = 0.08 M | [SO2] = 0.02 M | [O2] = 0.04 M\nKeq = (0.08)^2 / (0.04 × (0.02)^2) = 800","[SO3] = 0.08 M | [SO2] = 0.02 M | [O2] = 0.04 M\nKeq = (0.08)^2 / (0.04 × (0.02)^2) = 200"]}]}]},{"id":"g12_e3_q5","title":"السؤال الخامس:","parts":[{"partTitle":"(أ): أجب عن المسألة التالية:","type":"essay","items":[{"id":"g12_e3_q5_a_1","text":"محلول مائي تركيز كاتيون الهيدرونيوم فيه يساوي (\u003cspan class='chem'>0.01 M\u003c/span>) عند درجة (\u003cspan class='chem'>25°C\u003c/span>). المطلوب:\u003cbr>(1) احسب تركيز أنيون الهيدروكسيد في المحلول؟\u003cbr>(2) احسب قيمة الأس الهيدروكسيدي للمحلول؟\u003cbr>(3) ما نوع المحلول؟","correct":0,"options":["(1) [OH-] = 1×10^-14 / 0.01 = 1 × 10^-12 M\n(2) pOH = -log(1×10^-12) = 12\n(3) نوع المحلول: حمضي","(1) [OH-] = 1×10^-14 / 0.01 = 1 × 10^-12 M\n(2) pOH = -log(1×10^-12) = 24\n(3) نوع المحلول: حمضي","(1) [OH-] = 1×10^-14 / 0.01 = 1 × 10^-12 M\n(2) pOH = -log(1×10^-12) = 6\n(3) نوع المحلول: حمضي"]}]},{"partTitle":"(ب / أ): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">2HCl\u003csub>(aq)\u003c/sub> + 2Na\u003csub>(s)\u003c/sub> → 2NaCl\u003csub>(aq)\u003c/sub> + H\u003csub>2(g)\u003c/sub>↑\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub> + CO\u003csub>2(g)\u003c/sub> ⇌ H\u003csub>2\u003c/sub>CO\u003csub>3(aq)\u003c/sub>\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) نوع التفاعل الكيميائي (عكوس - غير عكوس)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">2SO\u003csub>2(g)\u003c/sub> + O\u003csub>2(g)\u003c/sub> ⇌ 2SO\u003csub>3(g)\u003c/sub> + Heat\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">N\u003csub>2(g)\u003c/sub> + O\u003csub>2(g)\u003c/sub> + Heat ⇌ 2NO\u003csub>(g)\u003c/sub>\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) عند خفض درجة الحرارة على النظام، يُزاح موضع الاتزان جهة تكوين (النواتج - المتفاعلات)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> &lt; 1\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> &gt; 1\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(3) التفاعل المفضل جهة تكوين (النواتج - المتفاعلات)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>حمض برونستد - لوري\u003c/th>\u003cth>قاعدة برونستد - لوري\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(4) (يعطي \u003cspan class=\"chem\">H\u003csup>+\u003c/sup>\u003c/span> / يستقبل \u003cspan class=\"chem\">H\u003csup>+\u003c/sup>\u003c/span>)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c7\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c8\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">pH = 5\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">pH = 9\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(5) نوع المحلول (حمضي - قلوي / قاعدي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c9\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e3_q5_b_1_c10\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e3_q5_b_1_c1","cell":true,"text":"2HCl(aq) + 2Na(s) → 2NaCl(aq) + H2(g)↑ · (1) نوع التفاعل الكيميائي (عكوس - غير عكوس)","options":["غير عكوس","عكوس"],"correct":0},{"id":"g12_e3_q5_b_1_c2","cell":true,"text":"H2O(l) + CO2(g) ⇌ H2CO3(aq) · (1) نوع التفاعل الكيميائي (عكوس - غير عكوس)","options":["عكوس","غير عكوس"],"correct":0},{"id":"g12_e3_q5_b_1_c3","cell":true,"text":"2SO2(g) + O2(g) ⇌ 2SO3(g) + Heat · (2) عند خفض درجة الحرارة على النظام، يُزاح موضع الاتزان جهة تكوين (النواتج - المتفاعلات)","options":["النواتج","المتفاعلات"],"correct":0},{"id":"g12_e3_q5_b_1_c4","cell":true,"text":"N2(g) + O2(g) + Heat ⇌ 2NO(g) · (2) عند خفض درجة الحرارة على النظام، يُزاح موضع الاتزان جهة تكوين (النواتج - المتفاعلات)","options":["المتفاعلات","النواتج"],"correct":0},{"id":"g12_e3_q5_b_1_c5","cell":true,"text":"Keq &lt; 1 · (3) التفاعل المفضل جهة تكوين (النواتج - المتفاعلات)","options":["المتفاعلات","النواتج"],"correct":0},{"id":"g12_e3_q5_b_1_c6","cell":true,"text":"Keq &gt; 1 · (3) التفاعل المفضل جهة تكوين (النواتج - المتفاعلات)","options":["النواتج","المتفاعلات"],"correct":0},{"id":"g12_e3_q5_b_1_c7","cell":true,"text":"حمض برونستد - لوري · (4) (يعطي H+ / يستقبل H+)","options":["يعطي H⁺","يستقبل H⁺"],"correct":0},{"id":"g12_e3_q5_b_1_c8","cell":true,"text":"قاعدة برونستد - لوري · (4) (يعطي H+ / يستقبل H+)","options":["يستقبل H⁺","يعطي H⁺"],"correct":0},{"id":"g12_e3_q5_b_1_c9","cell":true,"text":"pH = 5 · (5) نوع المحلول (حمضي - قلوي / قاعدي)","options":["حمضي","قلوي","متعادل"],"correct":0},{"id":"g12_e3_q5_b_1_c10","cell":true,"text":"pH = 9 · (5) نوع المحلول (حمضي - قلوي / قاعدي)","options":["قلوي","حمضي","متعادل"],"correct":0}]}]}],"optional":false}]},{"id":"g12_exam_4","tabTitle":"4) امتحان 2021 - 2022م","header":{"country":"دولة الكويت - وزارة التربية - التوجيه الفني العام للعلوم","title":"امتحان الفترة الدراسية - للعام الدراسي 2021 - 2022م","subject":"المجال الدراسي: كيمياء للصف الثاني عشر - الزمن: (ساعتان)","note":"[الأسئلة في (7) صفحات]"},"sections":[{"banner":"أولاً: الأسئلة الموضوعية","subBanner":"","questions":[{"id":"g12_e4_q1","title":"السؤال الأول:","parts":[{"partTitle":"(أ): ضع علامة (√) بين القوسين أمام الإجابة الصحيحة التي تكمل كلا من الجمل التالية:","type":"mcq","items":[{"id":"g12_e4_q1_a_1","text":"(1) كمية معينة من غاز حجمها يساوي (\u003cspan class='chem'>V\u003c/span>) وضغطها يساوي (\u003cspan class='chem'>P\u003c/span>)، فإذا تم مضاعفة الضغط إلى أن أصبح (\u003cspan class='chem'>4P\u003c/span>) عند ثبوت درجة الحرارة، فإن حجمها يصبح:","options":["\u003cspan class='chem'>1/4 V\u003c/span>","\u003cspan class='chem'>1/2 V\u003c/span>","\u003cspan class='chem'>3 V\u003c/span>","\u003cspan class='chem'>4 V\u003c/span>"],"correct":0},{"id":"g12_e4_q1_a_2","text":"(2) إحدى التغيرات التالية لا تزيد من سرعة التفاعل الكيميائي:","options":["زيادة درجة الحرارة.","زيادة تركيز المواد المتفاعلة.","زيادة حجم الجسيمات المتفاعلة.","إضافة المادة المحفزة."],"correct":2},{"id":"g12_e4_q1_a_3","text":"(3) في التفاعل المتزن التالي: \u003cspan class='chem'>PCl\u003csub>5(g)\u003c/sub> ⇌ PCl\u003csub>3(g)\u003c/sub> + Cl\u003csub>2(g)\u003c/sub>\u003c/span> فإن زيادة الضغط على النظام يؤدي إلى:","options":["إزاحة الاتزان نحو تكوين النواتج.","لا يتأثر النظام بزيادة الضغط.","إزاحة الاتزان نحو تكوين المتفاعلات.","تتغير قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>)."],"correct":2},{"id":"g12_e4_q1_a_4","text":"(4) إحدى المركبات التالية يمكن اعتبارها حمضًا حسب نظرية أرهينيوس:","options":["\u003cspan class='chem'>NH\u003csub>3\u003c/sub>\u003c/span>","\u003cspan class='chem'>CH\u003csub>4\u003c/sub>\u003c/span>","\u003cspan class='chem'>NaOH\u003c/span>","\u003cspan class='chem'>HCl\u003c/span>"],"correct":3},{"id":"g12_e4_q1_a_5","text":"(5) تركيز كاتيون الهيدرونيوم \u003cspan class='chem'>[H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>]\u003c/span> في المحلول المائي لحمض الأسيتيك عند (\u003cspan class='chem'>25°C\u003c/span>):","options":["يساوي تركيز أنيون الهيدروكسيد.","أكبر من (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup>\u003c/span>).","أقل من (\u003cspan class='chem'>1 × 10\u003csup>-7\u003c/sup>\u003c/span>).","أقل من تركيز أنيون الهيدروكسيد."],"correct":1}]},{"partTitle":"(ب): أكتب كلمة (صحيحة) بين القوسين المقابلين للعبارة الصحيحة وكلمة (خطأ) بين القوسين المقابلين للعبارة الخطأ في كل مما يلي:","type":"mcq","items":[{"id":"g12_e4_q1_b_1","text":"(1) يتناسب حجم كمية معينة من الغاز تناسبًا طرديًا مع الضغط الواقع عليها عند ثبوت درجة الحرارة.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e4_q1_b_2","text":"(2) في النظام المتزن التالي: \u003cspan class='chem'>FeCl\u003csub>3(aq)\u003c/sub> + 3KCNS\u003csub>(aq)\u003c/sub> ⇌ Fe(CNS)\u003csub>3(aq)\u003c/sub> + 3KCl\u003csub>(aq)\u003c/sub>\u003c/span> (أحمر) تزداد شدة اللون الأحمر عند زيادة تركيز (\u003cspan class='chem'>KCNS\u003c/span>) أو (\u003cspan class='chem'>FeCl\u003csub>3\u003c/sub>\u003c/span>).","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e4_q1_b_3","text":"(3) عندما تصل التفاعلات إلى حالة الاتزان الكيميائي الديناميكي، فإن تركيزات المواد المتفاعلة وتركيزات المواد الناتجة تثبت.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e4_q1_b_4","text":"(4) قاعدة أرهينيوس هي المادة التي لها القدرة على استقبال كاتيون الهيدروجين (\u003cspan class='chem'>H\u003csup>+\u003c/sup>\u003c/span>).","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e4_q1_b_5","text":"(5) الحمض المرافق لأنيون الهيدروكسيد (\u003cspan class='chem'>OH\u003csup>-\u003c/sup>\u003c/span>) هو (\u003cspan class='chem'>H\u003csub>2\u003c/sub>O\u003c/span>).","options":["صحيحة","خطأ"],"correct":0}]}]},{"id":"g12_e4_q2","title":"السؤال الثاني:","parts":[{"partTitle":"(أ): اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:","type":"short_text","items":[{"id":"g12_e4_q2_a_1","text":"(1) عند ثبات الحجم فإن ضغط كمية معينة من الغاز يتناسب طرديًا مع درجة حرارتها المطلقة.","correct":0,"options":["قانون جاي - لوساك","التفاعلات العكوسة","حمض برونستد - لوري","المادة المحفزة"]},{"id":"g12_e4_q2_a_2","text":"(2) مادة تزيد سرعة التفاعل من دون استهلاكها، إذ يمكن بعد توقف التفاعل استعادتها من المزيج المتفاعل من دون أن تتعرض لتغير كيميائي.","correct":0,"options":["المادة المحفزة","التفاعلات العكوسة","قانون جاي - لوساك","حمض برونستد - لوري"]},{"id":"g12_e4_q2_a_3","text":"(3) تفاعلات لا تستمر في اتجاه واحد حتى تكتمل، بحيث لا تستهلك المواد المتفاعلة تمامًا لتكوين النواتج، فالمواد الناتجة تتحد مع بعضها البعض مرة ثانية لتعطي المواد المتفاعلة مرة أخرى تحت ظروف التجربة نفسها.","correct":0,"options":["التفاعلات العكوسة","قانون جاي - لوساك","حمض برونستد - لوري","المادة المحفزة"]},{"id":"g12_e4_q2_a_4","text":"(4) المادة (جزيء أو أيون) التي تعطي كاتيون هيدروجين \u003cspan class='chem'>H\u003csup>+\u003c/sup>\u003c/span> (بروتون) في المحلول.","correct":0,"options":["حمض برونستد - لوري","التفاعلات العكوسة","قانون جاي - لوساك","المادة المحفزة"]},{"id":"g12_e4_q2_a_5","text":"(5) حاصل ضرب تركيزي كاتيونات الهيدرونيوم وأنيونات الهيدروكسيد في الماء.","correct":0,"options":["ثابت تأين الماء أو (Kw)","حمض برونستد - لوري","التفاعلات العكوسة","قانون جاي - لوساك"]}]},{"partTitle":"(ب): املأ الفراغات في الجمل والمعادلات التالية بما يناسبها علميا:","type":"short_text","items":[{"id":"g12_e4_q2_b_1","text":"(1) عينة من غاز موضوعة في إناء عند درجة (\u003cspan class='chem'>-50°C\u003c/span>) فإن درجة حرارتها المطلقة تساوي .................","correct":0,"options":["223 K","111.5 K","446 K","334.5 K"]},{"id":"g12_e4_q2_b_2","text":"(2) عينة من غاز الهيدروجين حجمها (\u003cspan class='chem'>5 L\u003c/span>) وضغطها (\u003cspan class='chem'>101.3 kPa\u003c/span>) ودرجة حرارتها (\u003cspan class='chem'>300 K\u003c/span>)، فإذا أصبح ضغطها (\u003cspan class='chem'>202.6 kPa\u003c/span>) ودرجة حرارتها (\u003cspan class='chem'>327 K\u003c/span>) فإن حجمها سيكون مساويًا .................","correct":0,"options":["2.725 L","1.3625 L","5.45 L","4.0875 L"]},{"id":"g12_e4_q2_b_3","text":"(3) في النظام المتزن التالي: \u003cspan class='chem'>C\u003csub>(s)\u003c/sub> + CO\u003csub>2(g)\u003c/sub> ⇌ 2CO\u003csub>(g)\u003c/sub>\u003c/span> يُعبر عن ثابت الاتزان للتفاعل السابق بالعلاقة: .................","correct":0,"options":["Keq = [CO]^2 / [CO2]","Keq = [CO2] / [CO]²","Keq = [CO] / [CO2]²"]},{"id":"g12_e4_q2_b_4","text":"(4) حسب نظرية التصادم، فإن الجسيمات التي تفتقر إلى طاقة حركية كافية والاندفاع بالاتجاه الصحيح فإنه ................. تفاعل بينها.","correct":0,"options":["لا يحدث","يحدث جزئيًا","يحدث كليًا"]},{"id":"g12_e4_q2_b_5","text":"(5) أكمل المعادلة: \u003cspan class='chem'>H\u003csub>2\u003c/sub>PO\u003csub>4\u003c/sub>\u003csup>-\u003c/sup>\u003csub>(aq)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub> ⇌ H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003csub>(aq)\u003c/sub> + .................\u003c/span>","correct":0,"options":["PO4^3-(aq)","HPO₄²⁻(aq)","H₂PO₄⁻(aq)","PO₃³⁻(aq)"]}]}]}],"optional":false},{"banner":"ثانيا: الأسئلة المقالية","subBanner":"","questions":[{"id":"g12_e4_q3","title":"السؤال الثالث:","parts":[{"partTitle":"(أ): علل لما يلي تعليلا علمياً صحيحاً:","type":"essay","items":[{"id":"g12_e4_q3_a_1","text":"(1) تستخدم الغازات في الوسائد الهوائية التي تعمل على حماية الركاب في السيارات.","correct":0,"options":["توجد بين جسيمات الغازات مسافات بينية كبيرة وعند حدوث تصادم للسيارة تمتص الوسادة الهوائية الطاقة الناتجة عن التصادم فتقترب جسيمات الغاز من بعضها.","لأن المواد الناتجة تستطيع أن تتحد مع بعضها لتكوين المواد المتفاعلة مرة أخرى ولأن جميع المواد في حالة واحدة من حالات المادة.","لأن هذا التفاعل يحتاج طاقة تنشيط كبيرة وعند درجة حرارة الغرفة لا توجد جسيمات ذات طاقة حركية كافية لتخطي حاجز طاقة التنشيط.","لأنه بزيادة تركيز (KCl) يختل موضع الاتزان وحسب مبدأ لوشاتيلييه يتجه التفاعل بالاتجاه العكسي (نحو المتفاعلات) لتقليل الزيادة فتقل شدة اللون الأحمر."]},{"id":"g12_e4_q3_a_2","text":"(2) سرعة تفاعل الكربون مع الأكسجين عند درجة حرارة الغرفة تساوي صفرًا.","correct":0,"options":["لأن هذا التفاعل يحتاج طاقة تنشيط كبيرة وعند درجة حرارة الغرفة لا توجد جسيمات ذات طاقة حركية كافية لتخطي حاجز طاقة التنشيط.","لأن المواد الناتجة تستطيع أن تتحد مع بعضها لتكوين المواد المتفاعلة مرة أخرى ولأن جميع المواد في حالة واحدة من حالات المادة.","توجد بين جسيمات الغازات مسافات بينية كبيرة وعند حدوث تصادم للسيارة تمتص الوسادة الهوائية الطاقة الناتجة عن التصادم فتقترب جسيمات الغاز من بعضها.","لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها."]},{"id":"g12_e4_q3_a_3","text":"(3) يُعتبر التفاعل التالي: \u003cspan class='chem'>CH\u003csub>3\u003c/sub>COOH\u003csub>(l)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub> ⇌ CH\u003csub>3\u003c/sub>COO\u003csup>-\u003c/sup>\u003csub>(aq)\u003c/sub> + H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003csub>(aq)\u003c/sub>\u003c/span> من التفاعلات العكوسة المتجانسة.","correct":0,"options":["لأن المواد الناتجة تستطيع أن تتحد مع بعضها لتكوين المواد المتفاعلة مرة أخرى ولأن جميع المواد في حالة واحدة من حالات المادة.","لأن هذا التفاعل يحتاج طاقة تنشيط كبيرة وعند درجة حرارة الغرفة لا توجد جسيمات ذات طاقة حركية كافية لتخطي حاجز طاقة التنشيط.","توجد بين جسيمات الغازات مسافات بينية كبيرة وعند حدوث تصادم للسيارة تمتص الوسادة الهوائية الطاقة الناتجة عن التصادم فتقترب جسيمات الغاز من بعضها.","لأنه طبقاً للنظرية الحركية للغازات لا توجد قوى تجاذب أو تنافر بين جسيمات الغاز، ولذلك تتحرك بحرية داخل الأوعية التي تشغلها."]}]},{"partTitle":"(ب): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e4_q3_b_1","text":"عينة من غاز الهيليوم تشغل حجمًا قدره (\u003cspan class='chem'>410 L\u003c/span>) عند درجة (\u003cspan class='chem'>27°C\u003c/span>) وتحت ضغط (\u003cspan class='chem'>91 kPa\u003c/span>).\u003cbr>والمطلوب:\u003cbr>(أ) حساب عدد مولات الهيليوم في هذه العينة (\u003cspan class='chem'>R = 8.31\u003c/span>):\u003cbr>(ب) حساب حجم الهيليوم إذا أصبح الضغط (\u003cspan class='chem'>60.78 kPa\u003c/span>) عند ثبوت درجة الحرارة:","correct":0,"options":["(أ) n = (91 × 410) / (8.31 × 300) = 14.965 mol\n(ب) V2 = (91 × 410) / 60.78 = 613.85 L","(أ) n = (91 × 410) / (8.31 × 300) = 14.965 mol\n(ب) V2 = (91 × 410) / 60.78 = 1227.7 L","(أ) n = (91 × 410) / (8.31 × 300) = 14.965 mol\n(ب) V2 = (91 × 410) / 60.78 = 306.925 L"]}]},{"partTitle":"(ج): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e4_q3_c_1","text":"أدخل مزيج من (\u003cspan class='chem'>NO , H\u003csub>2\u003c/sub>\u003c/span>) في وعاء سعته (\u003cspan class='chem'>2 L\u003c/span>) وعند درجة حرارة معينة حدث الاتزان التالي:\u003cbr>\u003cspan class='chem'>2NO\u003csub>(g)\u003c/sub> + 2H\u003csub>2(g)\u003c/sub> ⇌ N\u003csub>2(g)\u003c/sub> + 2H\u003csub>2\u003c/sub>O\u003csub>(g)\u003c/sub>\u003c/span>\u003cbr>وعند الاتزان وجد أن المخلوط يحتوي على (\u003cspan class='chem'>0.02 mol\u003c/span>) من غاز (\u003cspan class='chem'>H\u003csub>2\u003c/sub>\u003c/span>)، (\u003cspan class='chem'>0.02 mol\u003c/span>) من غاز (\u003cspan class='chem'>NO\u003c/span>)، (\u003cspan class='chem'>0.15 mol\u003c/span>) من غاز (\u003cspan class='chem'>N\u003csub>2\u003c/sub>\u003c/span>)، و(\u003cspan class='chem'>0.3 mol\u003c/span>) من بخار الماء. احسب قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>).","correct":0,"options":["[NO] = 0.01 M | [H2] = 0.01 M | [N2] = 0.075 M | [H2O] = 0.15 M\nKeq = (0.075 × (0.15)^2) / ((0.01)^2 × (0.01)^2) = 168750","[NO] = 0.01 M | [H2] = 0.01 M | [N2] = 0.075 M | [H2O] = 0.15 M\nKeq = (0.075 × (0.15)^2) / ((0.01)^2 × (0.01)^2) = 337500","[NO] = 0.01 M | [H2] = 0.01 M | [N2] = 0.075 M | [H2O] = 0.15 M\nKeq = (0.075 × (0.15)^2) / ((0.01)^2 × (0.01)^2) = 84375"]}]}]},{"id":"g12_e4_q4","title":"السؤال الرابع:","parts":[{"partTitle":"(ب): ماذا يحدث في الحالات التالية:","type":"essay","items":[{"id":"g12_e4_q4_b_1","text":"(1) لحجم عينة من غاز الأكسجين كان حجمها (\u003cspan class='chem'>10 L\u003c/span>) عند درجة حرارة (\u003cspan class='chem'>300 K\u003c/span>) وذلك عند رفع درجة الحرارة إلى (\u003cspan class='chem'>600 K\u003c/span>) عندما يكون الضغط ثابتًا.\u003cbr>الحدث: ............................\u003cbr>السبب: ............................","correct":0,"options":["الحدث: يزداد الحجم / يتضاعف ويصبح (20 L).\nالسبب: عند ثبوت الضغط يتناسب حجم كمية معينة من الغاز طردياً مع درجة حرارته المطلقة (قانون تشارلز).","الحدث: يُزاح موضع الاتزان في الاتجاه الطردي (نحو النواتج).\nالسبب: حسب مبدأ لوشاتيلييه يُزاح الاتزان لتقليل الزيادة في تركيز H2CO3.","الحدث: يزداد توهج الرقاقة الخشبية.\nالسبب: لزيادة تركيز غاز الأكسجين فتزداد عدد التصادمات الفعالة فتزداد سرعة الاحتراق.","الحدث: يزداد تركيز كاتيون الهيدرونيوم.\nالسبب: لتأين الحمض في الماء وإضافة مزيد من كاتيونات الهيدروجين."]},{"id":"g12_e4_q4_b_2","text":"(2) لتوهج رقاقة خشبية مشتعلة عند وضعها في مخبار مملوء بغاز الأكسجين.\u003cbr>الحدث: ............................\u003cbr>السبب: ............................","correct":0,"options":["الحدث: يزداد توهج الرقاقة الخشبية.\nالسبب: لزيادة تركيز غاز الأكسجين فتزداد عدد التصادمات الفعالة فتزداد سرعة الاحتراق.","الحدث: يُزاح موضع الاتزان في الاتجاه الطردي (نحو النواتج).\nالسبب: حسب مبدأ لوشاتيلييه يُزاح الاتزان لتقليل الزيادة في تركيز H2CO3.","الحدث: يزداد تركيز كاتيون الهيدرونيوم.\nالسبب: لتأين الحمض في الماء وإضافة مزيد من كاتيونات الهيدروجين.","الحدث: يزداد الحجم / يتضاعف ويصبح (20 L).\nالسبب: عند ثبوت الضغط يتناسب حجم كمية معينة من الغاز طردياً مع درجة حرارته المطلقة (قانون تشارلز)."]},{"id":"g12_e4_q4_b_3","text":"(3) لموضع الاتزان في النظام المتزن التالي عند زيادة تركيز \u003cspan class='chem'>[H\u003csub>2\u003c/sub>CO\u003csub>3(aq)\u003c/sub>]\u003c/span>:\u003cbr>\u003cspan class='chem'>H\u003csub>2\u003c/sub>CO\u003csub>3(aq)\u003c/sub> ⇌ CO\u003csub>2(g)\u003c/sub> + H\u003csub>2\u003c/sub>O\u003csub>(l)\u003c/sub>\u003c/span>\u003cbr>الحدث: ............................\u003cbr>السبب: ............................","correct":0,"options":["الحدث: يُزاح موضع الاتزان في الاتجاه الطردي (نحو النواتج).\nالسبب: حسب مبدأ لوشاتيلييه يُزاح الاتزان لتقليل الزيادة في تركيز H2CO3.","الحدث: يزداد الحجم / يتضاعف ويصبح (20 L).\nالسبب: عند ثبوت الضغط يتناسب حجم كمية معينة من الغاز طردياً مع درجة حرارته المطلقة (قانون تشارلز).","الحدث: يزداد توهج الرقاقة الخشبية.\nالسبب: لزيادة تركيز غاز الأكسجين فتزداد عدد التصادمات الفعالة فتزداد سرعة الاحتراق.","الحدث: يزداد تركيز كاتيون الهيدرونيوم.\nالسبب: لتأين الحمض في الماء وإضافة مزيد من كاتيونات الهيدروجين."]},{"id":"g12_e4_q4_b_4","text":"(4) لقيمة تركيز كاتيون الهيدرونيوم عند إضافة حمض للماء المقطر.\u003cbr>الحدث: ............................\u003cbr>السبب: ............................","correct":0,"options":["الحدث: يزداد تركيز كاتيون الهيدرونيوم.\nالسبب: لتأين الحمض في الماء وإضافة مزيد من كاتيونات الهيدروجين.","الحدث: يزداد توهج الرقاقة الخشبية.\nالسبب: لزيادة تركيز غاز الأكسجين فتزداد عدد التصادمات الفعالة فتزداد سرعة الاحتراق.","الحدث: يُزاح موضع الاتزان في الاتجاه الطردي (نحو النواتج).\nالسبب: حسب مبدأ لوشاتيلييه يُزاح الاتزان لتقليل الزيادة في تركيز H2CO3.","الحدث: يزداد الحجم / يتضاعف ويصبح (20 L).\nالسبب: عند ثبوت الضغط يتناسب حجم كمية معينة من الغاز طردياً مع درجة حرارته المطلقة (قانون تشارلز)."]}]},{"partTitle":"(ج): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e4_q4_c_1","text":"احسب تركيز كل من أنيون الهيدروكسيد وكاتيون الهيدروجين وقيمة الأس الهيدروجيني (\u003cspan class='chem'>pH\u003c/span>) عند درجة (\u003cspan class='chem'>25°C\u003c/span>) في محلول تركيزه (\u003cspan class='chem'>0.01 M\u003c/span>) من هيدروكسيد الصوديوم (\u003cspan class='chem'>NaOH\u003c/span>).\u003cbr>الحل:","correct":0,"options":["[OH-] = 0.01 M\n[H+] = 1×10^-14 / 0.01 = 1 × 10^-12 M\npH = -log(1×10^-12) = 12","[OH-] = 0.01 M\n[H+] = 1×10^-14 / 0.01 = 1 × 10^-12 M\npH = -log(1×10^-12) = 24","[OH-] = 0.01 M\n[H+] = 1×10^-14 / 0.01 = 1 × 10^-12 M\npH = -log(1×10^-12) = 6"]}]}]},{"id":"g12_e4_q5","title":"السؤال الخامس:","parts":[{"partTitle":"(أ): قارن بين كل مما يلي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>قانون جاي - لوساك\u003c/th>\u003cth>القانون الموحد للغازات\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) المعادلة الرياضية\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>تفاعل طارد للحرارة\u003c/th>\u003cth>تفاعل ماص للحرارة\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) يُزاح موضع الاتزان عند زيادة درجة الحرارة ناحية (المتفاعلات - النواتج)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> = 2.1\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> = 0.8\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(3) موضع الاتزان في التفاعلات العكوسة يقع ناحية التفاعل (الطردي - العكسي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c6\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>a\u003c/sub> = 2.1 × 10\u003csup>-12\u003c/sup>\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>a\u003c/sub> = 1.1 × 10\u003csup>-14\u003c/sup>\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(4) درجة تأين الحمض (أكبر - أقل)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c7\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_a_1_c8\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e4_q5_a_1_c1","cell":true,"text":"قانون جاي - لوساك · (1) المعادلة الرياضية","options":["P₁/T₁ = P₂/T₂","P₁V₁/T₁ = P₂V₂/T₂","PV = nRT"],"correct":0},{"id":"g12_e4_q5_a_1_c2","cell":true,"text":"القانون الموحد للغازات · (1) المعادلة الرياضية","options":["P₁V₁/T₁ = P₂V₂/T₂","P₁/T₁ = P₂/T₂","PV = nRT"],"correct":0},{"id":"g12_e4_q5_a_1_c3","cell":true,"text":"تفاعل طارد للحرارة · (2) يُزاح موضع الاتزان عند زيادة درجة الحرارة ناحية (المتفاعلات - النواتج)","options":["المتفاعلات","النواتج"],"correct":0},{"id":"g12_e4_q5_a_1_c4","cell":true,"text":"تفاعل ماص للحرارة · (2) يُزاح موضع الاتزان عند زيادة درجة الحرارة ناحية (المتفاعلات - النواتج)","options":["النواتج","المتفاعلات"],"correct":0},{"id":"g12_e4_q5_a_1_c5","cell":true,"text":"Keq = 2.1 · (3) موضع الاتزان في التفاعلات العكوسة يقع ناحية التفاعل (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0},{"id":"g12_e4_q5_a_1_c6","cell":true,"text":"Keq = 0.8 · (3) موضع الاتزان في التفاعلات العكوسة يقع ناحية التفاعل (الطردي - العكسي)","options":["العكسي","الطردي"],"correct":0},{"id":"g12_e4_q5_a_1_c7","cell":true,"text":"Ka = 2.1 × 10-12 · (4) درجة تأين الحمض (أكبر - أقل)","options":["أكبر","أقل"],"correct":0},{"id":"g12_e4_q5_a_1_c8","cell":true,"text":"Ka = 1.1 × 10-14 · (4) درجة تأين الحمض (أكبر - أقل)","options":["أقل","أكبر"],"correct":0}]},{"partTitle":"(ب): أكمل الجدول التالي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>صيغة المركب\u003c/th>\u003cth>اسم المركب\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan class=\"chem\">H\u003csub>2\u003c/sub>SO\u003csub>3\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_b_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_b_1_c2\">…\u003c/span>\u003c/td>\u003ctd>حمض النيتريك\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan class=\"chem\">Cu(OH)\u003csub>2\u003c/sub>\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_b_1_c3\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e4_q5_b_1_c4\">…\u003c/span>\u003c/td>\u003ctd>هيدروكسيد الليثيوم\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e4_q5_b_1_c1","cell":true,"text":"اسم المركب · H2SO3","options":["حمض الكبريتوز","هيدروكسيد النحاس (II)","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0},{"id":"g12_e4_q5_b_1_c2","cell":true,"text":"صيغة المركب · حمض النيتريك","options":["HNO₃","LiOH","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e4_q5_b_1_c3","cell":true,"text":"اسم المركب · Cu(OH)2","options":["هيدروكسيد النحاس (II)","حمض الكبريتوز","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0},{"id":"g12_e4_q5_b_1_c4","cell":true,"text":"صيغة المركب · هيدروكسيد الليثيوم","options":["LiOH","HNO₃","Mg₃N₂","NH₃"],"correct":0}]}]}],"optional":false}]},{"id":"g12_exam_5","tabTitle":"5) امتحان 2019 - 2020م","header":{"country":"دولة الكويت - وزارة التربية - التوجيه الفني العام للعلوم","title":"امتحان الفترة الدراسية - للعام الدراسي 2019 - 2020م","subject":"المجال الدراسي: كيمياء للصف الثاني عشر - الزمن: (ساعتان)","note":"[الأسئلة في (9) صفحات]"},"sections":[{"banner":"أولاً: الأسئلة الموضوعية","subBanner":"","questions":[{"id":"g12_e5_q1","title":"السؤال الأول:","parts":[{"partTitle":"(أ): اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:","type":"short_text","items":[{"id":"g12_e5_q1_a_1","text":"(1) درجة الحرارة التي عندها يكون متوسط الطاقة الحركية لجسيمات الغاز يساوي صفرًا نظريًا.","correct":0,"options":["الصفر المطلق","الحجم المولي","المادة المحفزة","القاعدة المرافقة"]},{"id":"g12_e5_q1_a_2","text":"(2) الحجم الذي يشغله المول الواحد من الغاز عند الظروف القياسية من الضغط ودرجة الحرارة ويساوي (\u003cspan class='chem'>22.4 L\u003c/span>).","correct":0,"options":["الحجم المولي","الصفر المطلق","المادة المحفزة","القاعدة المرافقة"]},{"id":"g12_e5_q1_a_3","text":"(3) مادة تزيد سرعة التفاعل من دون استهلاكها، إذ يمكن بعد توقف التفاعل استعادتها من المزيج المتفاعل من دون أن تتعرض لتغير كيميائي.","correct":0,"options":["المادة المحفزة","الحجم المولي","الصفر المطلق","القاعدة المرافقة"]},{"id":"g12_e5_q1_a_4","text":"(4) النسبة بين حاصل ضرب تركيز المواد الناتجة من التفاعل (النواتج) إلى حاصل ضرب تركيز المواد المتفاعلة (المتفاعلات)، كل مرفوع لأس يساوي عدد المولات في المعادلة الكيميائية الموزونة.","correct":0,"options":["ثابت الاتزان أو Keq","الأحماض الأكسجينية","القاعدة المرافقة","المادة المحفزة"]},{"id":"g12_e5_q1_a_5","text":"(5) الجزء المتبقي من الحمض بعد فقد البروتون (\u003cspan class='chem'>H\u003csup>+\u003c/sup>\u003c/span>).","correct":0,"options":["القاعدة المرافقة","الأحماض الأكسجينية","المادة المحفزة","ثابت الاتزان أو Keq"]},{"id":"g12_e5_q1_a_6","text":"(6) أحماض تحتوي على ثلاثة عناصر منها الأكسجين.","correct":0,"options":["الأحماض الأكسجينية","ثابت الاتزان أو Keq","القاعدة المرافقة","المادة المحفزة"]}]},{"partTitle":"(ب): املأ الفراغات في الجمل والعبارات التالية بما يناسبها علميا:","type":"short_text","diagram":"\n                      \u003csvg width=\"220\" height=\"150\" viewBox=\"0 0 220 150\" style=\"direction:ltr; background:#fff;\">\n                        \u003cline x1=\"40\" y1=\"20\" x2=\"40\" y2=\"120\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n                        \u003cline x1=\"40\" y1=\"120\" x2=\"190\" y2=\"120\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n                        \u003ctext x=\"22\" y=\"30\" font-size=\"14\" font-weight=\"bold\">V\u003c/text>\n                        \u003ctext x=\"175\" y=\"138\" font-size=\"14\" font-weight=\"bold\">P\u003c/text>\n                        \u003cpath d=\"M 55 30 Q 75 95, 175 110\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n                      \u003c/svg>\n                    ","items":[{"id":"g12_e5_q1_b_1","text":"(1) عند ارتفاع درجة حرارة كمية من الغاز فإن التصادم المستمر بين الجسيمات وجدار الإناء .................","correct":0,"options":["يزداد","انخفاض","ثبات"]},{"id":"g12_e5_q1_b_2","text":"(2) الشكل المقابل يمثل الرسم البياني لأحد قوانين الغازات هو .................","correct":0,"options":["قانون بويل","انخفاض","يزداد","أكثر"]},{"id":"g12_e5_q1_b_3","text":"(3) غبار الفحم ................. نشاطًا من كتل الفحم الكبيرة.","correct":0,"options":["أكثر","أقل","يساوي"]},{"id":"g12_e5_q1_b_4","text":"(4) إذا كان التعبير عن ثابت الاتزان لأحد التفاعلات الغازية هو (\u003cspan class='chem'>K\u003csub>eq\u003c/sub> = [NO\u003csub>2\u003c/sub>]\u003csup>2\u003c/sup> / [N\u003csub>2\u003c/sub>O\u003csub>4\u003c/sub>]\u003c/span>) فتكون معادلة التفاعل الكيميائي هي .................","correct":0,"options":["N2O4(g) ⇌ 2NO2(g)","قليلة / منخفضة / أقل","قانون بويل","انخفاض"]},{"id":"g12_e5_q1_b_5","text":"(5) في التفاعلات العكوسة الماصة للحرارة تقل قيمة ثابت الاتزان عند ................. درجة الحرارة.","correct":0,"options":["انخفاض","زيادة","ثبات"]},{"id":"g12_e5_q1_b_6","text":"(6) تزداد قوة الحمض كلما كانت قيمة (\u003cspan class='chem'>pK\u003csub>a\u003c/sub>\u003c/span>) له .................","correct":0,"options":["قليلة / منخفضة / أقل","أكبر","متساوية"]}]}]},{"id":"g12_e5_q2","title":"السؤال الثاني:","parts":[{"partTitle":"(أ): أكتب كلمة (صحيحة) بين القوسين المقابلين للعبارة الصحيحة وكلمة (خطأ) بين القوسين المقابلين للعبارة الخطأ في كل مما يلي:","type":"mcq","items":[{"id":"g12_e5_q2_a_1","text":"(1) من فرضيات النظرية الحركية أن الغازات تتميز بقوى تجاذب عالية بين جسيماتها.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e5_q2_a_2","text":"(2) عند رفع درجة الحرارة المطلقة لغاز مثالي إلى الضعف فإن حجمه يقل إلى النصف عند ثبوت الضغط.","options":["صحيحة","خطأ"],"correct":1},{"id":"g12_e5_q2_a_3","text":"(3) تُقاس سرعة التفاعل الكيميائي بكمية المتفاعلات التي يحدث لها التغير في خلال وحدة الزمن.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e5_q2_a_4","text":"(4) التفاعل التالي: \u003cspan class='chem'>N\u003csub>2(g)\u003c/sub> + 3H\u003csub>2(g)\u003c/sub> ⇌ 2NH\u003csub>3(g)\u003c/sub>\u003c/span> يُعتبر من التفاعلات العكوسة المتجانسة.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e5_q2_a_5","text":"(5) أنيون الأسيتات (\u003cspan class='chem'>CH\u003csub>3\u003c/sub>COO\u003csup>-\u003c/sup>\u003c/span>) يُعتبر من قواعد برونستد - لوري.","options":["صحيحة","خطأ"],"correct":0},{"id":"g12_e5_q2_a_6","text":"(6) حاصل جمع (\u003cspan class='chem'>pH + pOH\u003c/span>) يساوي (\u003cspan class='chem'>14\u003c/span>) عند (\u003cspan class='chem'>25°C\u003c/span>) في المحاليل المتعادلة فقط.","options":["صحيحة","خطأ"],"correct":1}]},{"partTitle":"(ب): ضع علامة (√) بين القوسين المقابلين للإجابة الصحيحة التي تكمل كلا من العبارات التالية:","type":"mcq","diagram":"\n                      \u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>درجة الحرارة (\u003cspan class=\"chem\">K\u003c/span>)\u003c/th>\u003cth>\u003cspan class=\"chem\">137\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">257\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">320\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">473\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">488\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003cth>الحجم (\u003cspan class=\"chem\">L\u003c/span>)\u003c/th>\u003cth>\u003cspan class=\"chem\">0.9\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">1.8\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">2.1\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">3.1\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">3.2\u003c/span>\u003c/th>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e5_q2_b_1","text":"(1) الجدول أعلاه يمثل تسجيل القراءات لإحدى التجارب العملية لعينة من غاز ما، ومن خلاله يتضح أنه عند ثبوت الضغط فإن حجم كمية معينة من الغاز:","options":["يتناسب طرديًا مع درجة حرارته المطلقة","لا يتأثر بتغير درجة حرارته المطلقة","يتناسب عكسيًا مع درجة حرارته المطلقة","يتغير عشوائيًا بتغير درجة حرارته المطلقة"],"correct":0},{"id":"g12_e5_q2_b_2","text":"(2) يحتوي خليط غازي على أكسجين ونيتروجين وثاني أكسيد الكربون وضغطه الكلي (\u003cspan class='chem'>P\u003csub>T\u003c/sub>\u003c/span>) يساوي (\u003cspan class='chem'>32.9 kPa\u003c/span>)، إذا كان الضغط الجزئي للأكسجين (\u003cspan class='chem'>P\u003csub>O2\u003c/sub>\u003c/span>) يساوي (\u003cspan class='chem'>6.6 kPa\u003c/span>)، والضغط الجزئي للنيتروجين (\u003cspan class='chem'>P\u003csub>N2\u003c/sub>\u003c/span>) يساوي (\u003cspan class='chem'>23 kPa\u003c/span>)، فإن الضغط الجزئي لثاني أكسيد الكربون (\u003cspan class='chem'>P\u003csub>CO2\u003c/sub>\u003c/span>) يساوي:","options":["\u003cspan class='chem'>3.3 kPa\u003c/span>","\u003cspan class='chem'>9.9 kPa\u003c/span>","\u003cspan class='chem'>26.3 kPa\u003c/span>","\u003cspan class='chem'>29.6 kPa\u003c/span>"],"correct":0},{"id":"g12_e5_q2_b_3","text":"(3) إحدى العبارات التالية لا تنطبق على التفاعلات العكوسة:","options":["تنقسم إلى تفاعلات متجانسة وغير متجانسة.","لا تستهلك المواد المتفاعلة تمامًا.","المواد الناتجة لا تستطيع أن تتحد مع بعضها لتكون المواد المتفاعلة.","تصل لحالة الاتزان عندما يتساوى معدل سرعة التفاعل الطردي والعكسي."],"correct":2},{"id":"g12_e5_q2_b_4","text":"(4) جميع العوامل التالية تؤثر على موضع اتزان التفاعل الكيميائي عدا واحدة، هي:","options":["درجة الحرارة","الضغط","المادة المانعة","التركيز"],"correct":2},{"id":"g12_e5_q2_b_5","text":"(5) في النظام المتزن التالي: \u003cspan class='chem'>PCl\u003csub>5(g)\u003c/sub> + 120 kJ ⇌ PCl\u003csub>3(g)\u003c/sub> + Cl\u003csub>2(g)\u003c/sub>\u003c/span> يمكن زيادة كمية الكلور (\u003cspan class='chem'>Cl\u003csub>2\u003c/sub>\u003c/span>) في التفاعل:","options":["بإضافة الكلور إلى مزيج التفاعل","بزيادة الضغط","بخفض درجة الحرارة","بزيادة درجة الحرارة"],"correct":3},{"id":"g12_e5_q2_b_6","text":"(6) الحمض ثنائي البروتون من المركبات التالية هو:","options":["\u003cspan class='chem'>Mg(OH)\u003csub>2\u003c/sub>\u003c/span>","\u003cspan class='chem'>H\u003csub>2\u003c/sub>SO\u003csub>4\u003c/sub>\u003c/span>","\u003cspan class='chem'>HCOOH\u003c/span>","\u003cspan class='chem'>HBrO\u003csub>2\u003c/sub>\u003c/span>"],"correct":1},{"id":"g12_e5_q2_b_7","text":"(7) قيمة الأس الهيدروكسيدي (\u003cspan class='chem'>pOH\u003c/span>) لمحلول هيدروكسيد الصوديوم (\u003cspan class='chem'>NaOH\u003c/span>) الذي تركيزه (\u003cspan class='chem'>0.0001 M\u003c/span>) يساوي:","options":["1","3","4","10"],"correct":2}]}]}],"optional":false},{"banner":"ثانيا: الأسئلة المقالية","subBanner":"","questions":[{"id":"g12_e5_q3","title":"السؤال الثالث:","parts":[{"partTitle":"(أ): ما المقصود بكل مما يلي:","type":"essay","items":[{"id":"g12_e5_q3_a_1","text":"(1) فرضية أفوجادرو:","correct":0,"options":["الحجوم المتساوية من الغازات المختلفة عند درجة الحرارة والضغط نفسيهما تحتوي على أعداد متساوية من الجسيمات.","التفاعلات العكسية التي تكون فيها المواد المتفاعلة والناتجة من التفاعل في أكثر من حالة لحالات المادة.","القيمة السالبة للوغاريتم العشري لتركيز كاتيون الهيدروجين (H+).","الخواص الفيزيائية التي تتأثر بعدد جزيئات المذاب بالنسبة إلى عدد جزيئات المذيب (مثل انخفاض الضغط البخاري، ارتفاع درجة الغليان، انخفاض درجة التجمد)."]},{"id":"g12_e5_q3_a_2","text":"(2) التفاعلات العكوسة غير المتجانسة:","correct":0,"options":["التفاعلات العكسية التي تكون فيها المواد المتفاعلة والناتجة من التفاعل في أكثر من حالة لحالات المادة.","الحجوم المتساوية من الغازات المختلفة عند درجة الحرارة والضغط نفسيهما تحتوي على أعداد متساوية من الجسيمات.","القيمة السالبة للوغاريتم العشري لتركيز كاتيون الهيدروجين (H+).","منطقة الفراغ المحيطة بنواة الذرة والتي يتواجد فيها الإلكترون."]},{"id":"g12_e5_q3_a_3","text":"(3) الأس الهيدروجيني:","correct":0,"options":["القيمة السالبة للوغاريتم العشري لتركيز كاتيون الهيدروجين (H+).","التفاعلات العكسية التي تكون فيها المواد المتفاعلة والناتجة من التفاعل في أكثر من حالة لحالات المادة.","الحجوم المتساوية من الغازات المختلفة عند درجة الحرارة والضغط نفسيهما تحتوي على أعداد متساوية من الجسيمات.","منطقة الفراغ المحيطة بنواة الذرة والتي يتواجد فيها الإلكترون."]}]},{"partTitle":"(ب): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e5_q3_b_1","text":"يشغل غاز عند ضغط يساوي (\u003cspan class='chem'>155 kPa\u003c/span>) ودرجة حرارة (\u003cspan class='chem'>25°C\u003c/span>) حجمًا (\u003cspan class='chem'>1 L\u003c/span>)، عند زيادة الضغط إلى (\u003cspan class='chem'>605 kPa\u003c/span>) ورفع درجة الحرارة إلى (\u003cspan class='chem'>125°C\u003c/span>) احسب الحجم النهائي.\u003cbr>الحل:","correct":0,"options":["T1 = 298 K | T2 = 398 K\n(155 × 1) / 298 = (605 × V2) / 398 → V2 = 0.342 L","T1 = 298 K | T2 = 398 K\n(155 × 1) / 298 = (605 × V2) / 398 → V2 = 0.684 L","T1 = 298 K | T2 = 398 K\n(155 × 1) / 298 = (605 × V2) / 398 → V2 = 0.171 L"]}]},{"partTitle":"(ج): في الجدول التالي اختر من القائمة (ب) النوع المناسب للقائمة (أ):","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>الرقم\u003c/th>\u003cth>القائمة (أ)\u003c/th>\u003cth>الرقم\u003c/th>\u003cth>القائمة (ب)\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>1\u003c/td>\u003ctd>من الأحماض القوية\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q3_c_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>2\u003c/td>\u003ctd>يتأين على ثلاث مراحل\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q3_c_1_c2\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">H\u003csub>3\u003c/sub>PO\u003csub>4\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>3\u003c/td>\u003ctd>قاعدة تتأين بشكل تام في الماء\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q3_c_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">OH\u003csup>-\u003c/sup>\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>4\u003c/td>\u003ctd>الحمض المرافق للماء\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q3_c_1_c4\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">KOH\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>-\u003c/td>\u003ctd>-\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q3_c_1_c5\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">HCl\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e5_q3_c_1_c1","cell":true,"text":"الرقم · H3O+","options":["4","1","2","3","لا يقابله بند"],"correct":0},{"id":"g12_e5_q3_c_1_c2","cell":true,"text":"الرقم · H3PO4","options":["2","1","3","4","لا يقابله بند"],"correct":0},{"id":"g12_e5_q3_c_1_c3","cell":true,"text":"الرقم · OH-","options":["لا يقابله بند","1","2","3","4"],"correct":0},{"id":"g12_e5_q3_c_1_c4","cell":true,"text":"الرقم · KOH","options":["3","1","2","4","لا يقابله بند"],"correct":0},{"id":"g12_e5_q3_c_1_c5","cell":true,"text":"الرقم · HCl","options":["1","2","3","4","لا يقابله بند"],"correct":0}]}]},{"id":"g12_e5_q4","title":"السؤال الرابع:","parts":[{"partTitle":"(أ): علل لما يلي تعليلا علمياً صحيحاً:","type":"essay","items":[{"id":"g12_e5_q4_a_1","text":"(1) تُستخدم الغازات في عمل الوسائد الهوائية في السيارات وأجهزة الأمان الأخرى.","correct":0,"options":["لأنها تمتص الطاقة الناتجة عن التصادم عندما تضطر جسيمات الغاز إلى الاقتراب من بعضها البعض وذلك بسبب تباعد جسيمات الغاز بدرجة كبيرة مما يجعلها قابلة للانضغاط.","لأنه عند الاتزان الكيميائي الديناميكي تكون سرعة التفاعل الطردي مساوية لسرعة التفاعل العكسي.","لأن ثالث فلوريد البورون (BF3) يستقبل زوجاً من الإلكترونات من الأمونيا (:NH3).","لأنه عند فتح الزجاجة يقل الضغط الجزئي لغاز ثاني أكسيد الكربون على سطح المشروب مباشرة، فيقل تركيز الغاز الذائب المسبب للطعم وتتسرب فقاعاته من فوهة الزجاجة."]},{"id":"g12_e5_q4_a_2","text":"(2) تثبت تركيزات المواد المتفاعلة والمواد الناتجة من التفاعل عند وصول النظام إلى حالة الاتزان الكيميائي الديناميكي.","correct":0,"options":["لأنه عند الاتزان الكيميائي الديناميكي تكون سرعة التفاعل الطردي مساوية لسرعة التفاعل العكسي.","لأن ثالث فلوريد البورون (BF3) يستقبل زوجاً من الإلكترونات من الأمونيا (:NH3).","لأنها تمتص الطاقة الناتجة عن التصادم عندما تضطر جسيمات الغاز إلى الاقتراب من بعضها البعض وذلك بسبب تباعد جسيمات الغاز بدرجة كبيرة مما يجعلها قابلة للانضغاط.","لانعدام قوى التنافر بينهما وكل منهما مركبات غير قطبية (الأشياء المتشابهة تذوب بعضها مع بعض)."]},{"id":"g12_e5_q4_a_3","text":"(3) في التفاعل التالي: \u003cspan class='chem'>H\u003csub>3\u003c/sub>N + BF\u003csub>3\u003c/sub> → H\u003csub>3\u003c/sub>N:BF\u003csub>3\u003c/sub>\u003c/span> يُعتبر ثالث فلوريد البورون حمض لويس.","correct":0,"options":["لأن ثالث فلوريد البورون (BF3) يستقبل زوجاً من الإلكترونات من الأمونيا (:NH3).","لأنه عند الاتزان الكيميائي الديناميكي تكون سرعة التفاعل الطردي مساوية لسرعة التفاعل العكسي.","لأنها تمتص الطاقة الناتجة عن التصادم عندما تضطر جسيمات الغاز إلى الاقتراب من بعضها البعض وذلك بسبب تباعد جسيمات الغاز بدرجة كبيرة مما يجعلها قابلة للانضغاط.","لاندماج فلك (2s) مع فلكين من (2p) فتتكون (3) أفلاك مهجنة (sp2) ويبقى فلك غير مهجن."]}]},{"partTitle":"(ب): أكمل الجدول التالي بكتابة الاسم العلمي أو الصيغة الكيميائية لكل من:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>اسم المركب\u003c/th>\u003cth>صيغة المركب\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>حمض الهيدروفلوريك\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q4_b_1_c1\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>حمض البيركلوريك\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q4_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q4_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">LiOH\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q4_b_1_c4\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan class=\"chem\">H\u003csub>2\u003c/sub>CO\u003csub>3\u003c/sub>\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e5_q4_b_1_c1","cell":true,"text":"صيغة المركب · حمض الهيدروفلوريك","options":["HF","HClO₄","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e5_q4_b_1_c2","cell":true,"text":"صيغة المركب · حمض البيركلوريك","options":["HClO₄","HF","Mg₃N₂","NH₃"],"correct":0},{"id":"g12_e5_q4_b_1_c3","cell":true,"text":"اسم المركب · LiOH","options":["هيدروكسيد الليثيوم","حمض الكربونيك","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0},{"id":"g12_e5_q4_b_1_c4","cell":true,"text":"اسم المركب · H2CO3","options":["حمض الكربونيك","هيدروكسيد الليثيوم","كلوريد الليثيوم","فلوريد البوتاسيوم"],"correct":0}]},{"partTitle":"(ج): حل المسألة التالية:","type":"essay","items":[{"id":"g12_e5_q4_c_1","text":"إذا علمت أن قيمة ثابت الاتزان (\u003cspan class='chem'>K\u003csub>eq\u003c/sub>\u003c/span>) للتفاعل التالي: \u003cspan class='chem'>CaSO\u003csub>4(s)\u003c/sub> ⇌ Ca\u003csup>2+\u003c/sup>\u003csub>(aq)\u003c/sub> + SO\u003csub>4\u003c/sub>\u003csup>2-\u003c/sup>\u003csub>(aq)\u003c/sub>\u003c/span> يساوي (\u003cspan class='chem'>4.2 × 10\u003csup>-5\u003c/sup>\u003c/span>) فاحسب تركيز كل أيون في المحلول عند الاتزان.","correct":0,"options":["Keq = [Ca2+][SO4^2-] = X^2 = 4.2 × 10^-5\n[Ca2+] = [SO4^2-] = √(4.2 × 10^-5) = 6.48 × 10^-3 M","Keq = [Ca2+][SO4^2-] = X^2 = 4.2 × 10^-5\n[Ca2+] = [SO4^2-] = √(4.2 × 10^-5) = 12.96 × 10^-3 M","Keq = [Ca2+][SO4^2-] = X^2 = 4.2 × 10^-5\n[Ca2+] = [SO4^2-] = √(4.2 × 10^-5) = 3.24 × 10^-3 M"]}]}]},{"id":"g12_e5_q5","title":"السؤال الخامس:","parts":[{"partTitle":"(أ): ادرس الشكل المقابل ثم حدد ما تمثله الأرقام في الرسم البياني مستعينا بالمفاهيم التالية: (طاقة المتفاعلات، طاقة التنشيط، الطاقة الناتجة من التفاعل، طاقة النواتج، المركب المنشط)","type":"essay","diagram":"\n                      \u003csvg width=\"360\" height=\"220\" viewBox=\"0 0 360 220\" style=\"direction:ltr; background:#fff;\">\n                        \u003c!-- Axes -->\n                        \u003cline x1=\"45\" y1=\"20\" x2=\"45\" y2=\"190\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n                        \u003cline x1=\"45\" y1=\"190\" x2=\"335\" y2=\"190\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n                        \u003ctext x=\"18\" y=\"105\" font-size=\"12\" font-weight=\"bold\" transform=\"rotate(-90 18,105)\" text-anchor=\"middle\">الطاقة\u003c/text>\n                        \u003ctext x=\"190\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">تطور التفاعل\u003c/text>\n                        \u003c!-- Curve -->\n                        \u003cpath d=\"M 55 110 L 95 110 C 125 110, 145 35, 175 35 C 205 35, 225 165, 260 165 L 315 165\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n                        \u003ctext x=\"75\" y=\"125\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">المتفاعلات\u003c/text>\n                        \u003ctext x=\"290\" y=\"180\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">النواتج\u003c/text>\n                        \u003c!-- Dashed lines -->\n                        \u003cline x1=\"95\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"#64748b\" stroke-dasharray=\"4\"/>\n                        \u003cline x1=\"175\" y1=\"165\" x2=\"260\" y2=\"165\" stroke=\"#64748b\" stroke-dasharray=\"4\"/>\n                        \u003c!-- Label 1 -->\n                        \u003cline x1=\"215\" y1=\"35\" x2=\"185\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n                        \u003crect x=\"217\" y=\"23\" width=\"24\" height=\"22\" fill=\"#fff\" stroke=\"#0f172a\"/>\n                        \u003ctext x=\"229\" y=\"39\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">1\u003c/text>\n                        \u003c!-- Label 2 -->\n                        \u003cline x1=\"175\" y1=\"38\" x2=\"175\" y2=\"107\" stroke=\"#0f172a\" stroke-width=\"1.5\"/>\n                        \u003crect x=\"163\" y=\"62\" width=\"24\" height=\"22\" fill=\"#fff\" stroke=\"#0f172a\"/>\n                        \u003ctext x=\"175\" y=\"78\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">2\u003c/text>\n                        \u003c!-- Label 3 -->\n                        \u003cline x1=\"195\" y1=\"112\" x2=\"195\" y2=\"163\" stroke=\"#0f172a\" stroke-width=\"1.5\"/>\n                        \u003crect x=\"183\" y=\"127\" width=\"24\" height=\"22\" fill=\"#fff\" stroke=\"#0f172a\"/>\n                        \u003ctext x=\"195\" y=\"143\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">3\u003c/text>\n                      \u003c/svg>\n                    ","items":[{"id":"g12_e5_q5_a_1","text":"(1) الرقم (1) يمثل ................\u003cbr>(2) الرقم (2) يمثل ................\u003cbr>(3) الرقم (3) يمثل ................","correct":0,"options":["(1) المركب المنشط\n(2) طاقة التنشيط\n(3) الطاقة الناتجة من التفاعل","القيمة السالبة للوغاريتم العشري لتركيز كاتيون الهيدروجين (H+).","T1 = 298 K | T2 = 398 K\n(155 × 1) / 298 = (605 × V2) / 398 → V2 = 0.342 L","لأن ثالث فلوريد البورون (BF3) يستقبل زوجاً من الإلكترونات من الأمونيا (:NH3)."]}]},{"partTitle":"(ب): أكمل جدول المقارنة التالي:","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>قانون الغاز المثالي\u003c/th>\u003cth>قانون جاي لوساك\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(1) العلاقة الرياضية\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q5_b_1_c1\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q5_b_1_c2\">…\u003c/span>\u003c/td>\u003c/tr>\n                        \u003ctr>\u003cth>وجه المقارنة\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> &gt; 1\u003c/span>\u003c/th>\u003cth>\u003cspan class=\"chem\">K\u003csub>eq\u003c/sub> &lt; 1\u003c/span>\u003c/th>\u003c/tr>\n                        \u003ctr>\u003ctd>(2) اتجاه موضع الاتزان في التفاعلات العكوسة (الطردي - العكسي)\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q5_b_1_c3\">…\u003c/span>\u003c/td>\u003ctd>\u003cspan data-answer-cell=\"g12_e5_q5_b_1_c4\">…\u003c/span>\u003c/td>\u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e5_q5_b_1_c1","cell":true,"text":"قانون الغاز المثالي · (1) العلاقة الرياضية","options":["PV = nRT","P₁/T₁ = P₂/T₂","P₁V₁/T₁ = P₂V₂/T₂"],"correct":0},{"id":"g12_e5_q5_b_1_c2","cell":true,"text":"قانون جاي لوساك · (1) العلاقة الرياضية","options":["P₁/T₁ = P₂/T₂","P₁V₁/T₁ = P₂V₂/T₂","PV = nRT"],"correct":0},{"id":"g12_e5_q5_b_1_c3","cell":true,"text":"Keq &gt; 1 · (2) اتجاه موضع الاتزان في التفاعلات العكوسة (الطردي - العكسي)","options":["الطردي","العكسي"],"correct":0},{"id":"g12_e5_q5_b_1_c4","cell":true,"text":"Keq &lt; 1 · (2) اتجاه موضع الاتزان في التفاعلات العكوسة (الطردي - العكسي)","options":["العكسي","الطردي"],"correct":0}]}]},{"id":"g12_e5_q6","title":"السؤال السادس:","parts":[{"partTitle":"(أ): اقرأ العبارة التالية ثم أجب عما يلي:","type":"essay","items":[{"id":"g12_e5_q6_a_1","text":"يُعتبر الحليب هام جدًا للأطفال والكبار حيث يحتوي على العناصر الهامة لبناء الجسم وقد وجد يوسف على زجاجة الحليب أن قيمة الأس الهيدروجيني (\u003cspan class='chem'>pH = 5.6\u003c/span>). المطلوب:\u003cbr>(1) حدد نوع المحلول لعينة الحليب السابقة (متعادل / حمضي / قاعدي):\u003cbr>(2) احسب قيمة تركيز كاتيون الهيدروجين \u003cspan class='chem'>[H\u003csup>+\u003c/sup>]\u003c/span>:\u003cbr>(3) احسب قيمة تركيز أنيون الهيدروكسيد \u003cspan class='chem'>[OH\u003csup>-\u003c/sup>]\u003c/span>:","correct":0,"options":["(1) نوع المحلول: حمضي\n(2) [H+] = 10^-5.6 = 2.51 × 10^-6 M\n(3) [OH-] = 1×10^-14 / (2.51 × 10^-6) = 3.98 × 10^-9 M","(1) نوع المحلول: حمضي\n(2) [H+] = 10^-5.6 = 2.51 × 10^-6 M\n(3) [OH-] = 1×10^-14 / (2.51 × 10^-6) = 7.96 × 10^-9 M","(1) نوع المحلول: حمضي\n(2) [H+] = 10^-5.6 = 2.51 × 10^-6 M\n(3) [OH-] = 1×10^-14 / (2.51 × 10^-6) = 1.99 × 10^-9 M"]}]},{"partTitle":"(ب): ماذا تتوقع ان يحدث في كل من الحالات التالية، مع التفسير:","type":"essay","items":[{"id":"g12_e5_q6_b_1","text":"(1) توصيل وعاء حجمه (\u003cspan class='chem'>3 L\u003c/span>) به غاز الأكسجين بوعاء فارغ حجمه (\u003cspan class='chem'>2 L\u003c/span>) عند نفس الظروف من الضغط ودرجة الحرارة؟\u003cbr>التوقع لحجم غاز الأكسجين: ............................\u003cbr>التفسير: ............................","correct":0,"options":["التوقع: يزداد / يصبح (5 L).\nالتفسير: ينتشر الغاز حتى يأخذ حجم الوعاء الذي يحويه.","التوقع: يزداد اشتعالها / تتوهج.\nالتفسير: زيادة تركيز الأكسجين يزيد من سرعة تفاعل الاحتراق.","التوقع: يرتفع / يزداد.\nالتفسير: بسبب زيادة متوسط طاقة حركة جسيمات الغاز فتزداد تصادماتها بجدران الوعاء.","الحدث: تتكون رابطة تساهمية باي (π).\nالتفسير: لحدوث تداخل جانبي للفلكين الذريين."]},{"id":"g12_e5_q6_b_2","text":"(2) تسخين كمية معينة من الغاز في وعاء حجمه ثابت.\u003cbr>التوقع لضغط الغاز: ............................\u003cbr>التفسير: ............................","correct":0,"options":["التوقع: يرتفع / يزداد.\nالتفسير: بسبب زيادة متوسط طاقة حركة جسيمات الغاز فتزداد تصادماتها بجدران الوعاء.","التوقع: يزداد اشتعالها / تتوهج.\nالتفسير: زيادة تركيز الأكسجين يزيد من سرعة تفاعل الاحتراق.","التوقع: يزداد / يصبح (5 L).\nالتفسير: ينتشر الغاز حتى يأخذ حجم الوعاء الذي يحويه.","الحدث: لا يُضيء المصباح.\nالتفسير: لعدم وجود أيونات حرة الحركة في المحلول فلا ينتقل التيار الكهربائي (محلول غير إلكتروليتي)."]},{"id":"g12_e5_q6_b_3","text":"(3) إدخال رقاقة خشب مشتعلة في زجاجة مملوءة بغاز الأكسجين.\u003cbr>التوقع لاشتعال رقاقة الخشب: ............................\u003cbr>التفسير: ............................","correct":0,"options":["التوقع: يزداد اشتعالها / تتوهج.\nالتفسير: زيادة تركيز الأكسجين يزيد من سرعة تفاعل الاحتراق.","التوقع: يزداد / يصبح (5 L).\nالتفسير: ينتشر الغاز حتى يأخذ حجم الوعاء الذي يحويه.","التوقع: يرتفع / يزداد.\nالتفسير: بسبب زيادة متوسط طاقة حركة جسيمات الغاز فتزداد تصادماتها بجدران الوعاء.","الحدث: تتكون رابطة تساهمية باي (π).\nالتفسير: لحدوث تداخل جانبي للفلكين الذريين."]}]},{"partTitle":"(ج): أجب عما يلي: أكمل خريطة المفاهيم مستعينا بالمصطلحات التالية: ([OH⁻] = 1 × 10⁻⁷ - pH > 7 - حمضية - [OH⁻] = 2 × 10⁻² - pH \u003c 7 - متعادلة)","type":"essay","diagram":"\u003ctable class=\"chem-table\">\n                        \u003ctr>\u003cth colspan=\"3\">المحاليل المائية\u003c/th>\u003c/tr>\n                        \u003ctr>\n                          \u003ctd>\u003cstrong>العمود الأول (يمين):\u003c/strong>\u003cbr>نوع المحلول: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c1\">…\u003c/span>\u003cbr>الأس الهيدروجيني: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c2\">…\u003c/span>\u003cbr>تركيز الهيدروكسيد: \u003cspan class=\"chem\">[OH\u003csup>-\u003c/sup>] = 6 × 10\u003csup>-10\u003c/sup>\u003c/span>\u003c/td>\n                          \u003ctd>\u003cstrong>العمود الثاني (وسط):\u003c/strong>\u003cbr>نوع المحلول: \u003cstrong>قاعدية\u003c/strong>\u003cbr>الأس الهيدروجيني: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c3\">…\u003c/span>\u003cbr>تركيز الهيدروكسيد: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c4\">…\u003c/span>\u003c/td>\n                          \u003ctd>\u003cstrong>العمود الثالث (يسار):\u003c/strong>\u003cbr>نوع المحلول: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c5\">…\u003c/span>\u003cbr>الأس الهيدروجيني: \u003cspan class=\"chem\">pH = 7\u003c/span>\u003cbr>تركيز الهيدروكسيد: \u003cspan data-answer-cell=\"g12_e5_q6_c_1_c6\">…\u003c/span>\u003c/td>\n                        \u003c/tr>\n                      \u003c/table>\n                    ","items":[{"id":"g12_e5_q6_c_1_c1","cell":true,"text":"المحاليل المائية · خانة 1","options":["حمضية","قاعدية","متعادلة"],"correct":0},{"id":"g12_e5_q6_c_1_c2","cell":true,"text":"المحاليل المائية · خانة 2","options":["pH &lt; 7","pH &gt; 7","pH = 7"],"correct":0},{"id":"g12_e5_q6_c_1_c3","cell":true,"text":"العمود الأول (يمين):نوع المحلول: …الأس الهيدروجيني: …تركيز الهيدروكسيد: [OH-] = 6 × 10-10 · خانة 3","options":["pH &gt; 7","pH &lt; 7","pH = 7"],"correct":0},{"id":"g12_e5_q6_c_1_c4","cell":true,"text":"العمود الأول (يمين):نوع المحلول: …الأس الهيدروجيني: …تركيز الهيدروكسيد: [OH-] = 6 × 10-10 · خانة 4","options":["2 × 10⁻² M","1 × 10⁻⁷ M","6 × 10⁻¹⁰ M"],"correct":0},{"id":"g12_e5_q6_c_1_c5","cell":true,"text":"العمود الأول (يمين):نوع المحلول: …الأس الهيدروجيني: …تركيز الهيدروكسيد: [OH-] = 6 × 10-10 / العمود الثاني (وسط):نوع المحلول: قاعديةالأس الهيدروجيني: …تركيز الهيدروكسيد: … · خانة 5","options":["متعادلة","حمضية","قاعدية"],"correct":0},{"id":"g12_e5_q6_c_1_c6","cell":true,"text":"العمود الأول (يمين):نوع المحلول: …الأس الهيدروجيني: …تركيز الهيدروكسيد: [OH-] = 6 × 10-10 / العمود الثاني (وسط):نوع المحلول: قاعديةالأس الهيدروجيني: …تركيز الهيدروكسيد: … · خانة 6","options":["1 × 10⁻⁷ M","2 × 10⁻² M","6 × 10⁻¹⁰ M"],"correct":0}]}]}],"optional":false}]}]}},"mode":"exam","edition":"methali-1796540848422-1bh70fcuwyr","size":"","color":"","singleGrade":"grade12"}</script>
+<script>
+const book=JSON.parse(document.querySelector("#book").textContent); const ALL_GRADES_DATA=book.grades;
+let currentGrade = book.singleGrade || "grade11";
+let currentExamIndex = 0;
+
+let userState = {
+  studentName: "",
+  studentClass: "",
+  studentId: "",
+  answers: {},
+  essayImages: {}
+};
+
+let timerSeconds = 120 * 60;
+let timerInterval = null;
+let timerPaused = false;
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem(book.edition);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      userState = { ...userState, ...parsed };
+    }
+  } catch (e) {
+    console.warn("Storage load failed:", e);
+  }
+  document.getElementById("studentName").value = userState.studentName || "";
+  document.getElementById("studentClass").value = userState.studentClass || "";
+  document.getElementById("studentId").value = userState.studentId || "";
+}
+
+function saveToStorage(showNotification = false) {
+  try {
+    localStorage.setItem(book.edition, JSON.stringify(userState));
+    if (showNotification) showToast("✅ تم حفظ جميع إجاباتك بنجاح في المتصفح");
+  } catch (e) {
+    if (showNotification) showToast("⚠️ تعذر الحفظ التلقائي بسبب امتلاء مساحة المتصفح بالصور، يُنصح بتسليم الامتحان.");
+  }
+}
+
+function manualSave() {
+  saveToStorage(true);
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toastMsg");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function saveStudentInfo() {
+  userState.studentName = document.getElementById("studentName").value;
+  userState.studentClass = document.getElementById("studentClass").value;
+  userState.studentId = document.getElementById("studentId").value;
+  saveToStorage(false);
+}
+
+// ============================================================================
+// التبديل بين الصف الحادي عشر والثاني عشر
+// ============================================================================
+function switchGrade(gradeKey) {
+  currentGrade = gradeKey;
+  currentExamIndex = 0;
+
+  const btn10 = document.getElementById("btnGrade10");
+  const btn11 = document.getElementById("btnGrade11");
+  const btn12 = document.getElementById("btnGrade12");
+
+  document.body.classList.remove("grade-10", "grade-12");
+  btn10.className = "grade-btn";
+  btn11.className = "grade-btn";
+  btn12.className = "grade-btn";
+
+  const topCreditEl = document.getElementById("topTeacherCredit");
+  if (gradeKey === "grade10") {
+    document.body.classList.add("grade-10");
+    btn10.className = "grade-btn active-g10";
+    if (topCreditEl) {
+      topCreditEl.textContent = 'منصة المثالي';
+    }
+  } else if (gradeKey === "grade11") {
+    btn11.className = "grade-btn active-g11";
+    if (topCreditEl) {
+      topCreditEl.textContent = 'منصة المثالي';
+    }
+  } else {
+    document.body.classList.add("grade-12");
+    btn12.className = "grade-btn active-g12";
+    if (topCreditEl) {
+      topCreditEl.textContent = 'منصة المثالي';
+    }
+  }
+
+  document.getElementById("headerSubtitle").textContent = ALL_GRADES_DATA[currentGrade].label + " (دولة الكويت)";
+  renderExamTabs();
+  renderCurrentExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// المؤقت الزمني
+// ============================================================================
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!timerPaused && timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerUI();
+      if (timerSeconds === 0) {
+        clearInterval(timerInterval);
+        alert("انتهى الوقت المحدد. يمكنك مراجعة ما أنجزته قبل التسليم.");
+        openReviewModal();
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const hrs = Math.floor(timerSeconds / 3600);
+  const mins = Math.floor((timerSeconds % 3600) / 60);
+  const secs = timerSeconds % 60;
+  const formatted = [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+  document.getElementById("timerDisplay").textContent = formatted;
+  const box = document.getElementById("timerBox");
+  if (timerSeconds <= 300) box.classList.add("warning");
+  else box.classList.remove("warning");
+}
+
+function setCustomTimer(minutes) {
+  timerSeconds = parseInt(minutes, 10) * 60;
+  timerPaused = false;
+  document.getElementById("pauseTimerBtn").textContent = "إيقاف مؤقت";
+  updateTimerUI();
+  showToast(`⏱️ تم ضبط المؤقت على ${minutes} دقيقة`);
+}
+
+function toggleTimerPause() {
+  timerPaused = !timerPaused;
+  document.getElementById("pauseTimerBtn").textContent = timerPaused ? "استئناف الوقت" : "إيقاف مؤقت";
+}
+
+// ============================================================================
+// عرض الامتحان والأسئلة
+// ============================================================================
+function getActiveExamsList() {
+  return ALL_GRADES_DATA[currentGrade].exams;
+}
+
+function renderExamTabs() {
+  const container = document.getElementById("examTabsContainer");
+  const label = container.querySelector("strong");
+  container.innerHTML = "";
+  container.appendChild(label);
+
+  getActiveExamsList().forEach((exam, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "exam-tab" + (idx === currentExamIndex ? " active" : "");
+    btn.textContent = exam.tabTitle;
+    btn.onclick = () => {
+      currentExamIndex = idx;
+      renderExamTabs();
+      renderCurrentExam();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderCurrentExam() {
+  const exam = getActiveExamsList()[currentExamIndex];
+
+  document.getElementById("officialHeader").innerHTML = `
+    <div class="official-top">
+      <span>${exam.header.country}</span>
+      <span>${exam.header.note}</span>
+    </div>
+    <div class="official-title">
+      <h2>${exam.header.title}</h2>
+      <p>${exam.header.subject}</p>
+      
+      <p>${modeLabel[book.mode]}</p>
+    </div>
+  `;
+
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+
+  exam.sections.forEach(sec => {
+    const banner = document.createElement("div");
+    banner.className = "group-banner";
+    banner.innerHTML = `${sec.banner} ${sec.subBanner ? `<small>${sec.subBanner}</small>` : ""}`;
+    container.appendChild(banner);
+    optionalPicker(banner,sec,exam);
+
+    sec.questions.forEach(q => {
+      const qBlock = document.createElement("div");
+      qBlock.className = "question-block";
+      qBlock.id = `block_${q.id}`;
+
+      const qHeader = document.createElement("div");
+      qHeader.className = "question-header";
+      qHeader.innerHTML = q.title;
+      qBlock.appendChild(qHeader);
+
+      q.parts.forEach(part => {
+        const partTitleEl = document.createElement("div");
+        partTitleEl.style.fontWeight = "700";
+        partTitleEl.style.color = "#1e293b";
+        partTitleEl.style.margin = "12px 0";
+        partTitleEl.innerHTML = part.partTitle;partTitleEl.id="part_"+part.items[0].id;
+        qBlock.appendChild(partTitleEl);
+
+        if (part.diagram) {
+          const diag = document.createElement("div");
+          diag.className = "diagram-box";
+          diag.innerHTML = part.diagram;
+          qBlock.appendChild(diag);
+        }
+
+        part.items.forEach(item => {
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "sub-item";
+          itemDiv.id = `item_${item.id}`;
+
+          const itemText = document.createElement("div");
+          itemText.className = "item-text";
+          itemText.innerHTML = item.text;
+          itemDiv.appendChild(itemText);
+
+          const slot=item.cell && qBlock.querySelector('[data-answer-cell="'+item.id+'"]');
+          if(slot){
+            itemDiv.classList.add('cell-entry');itemText.hidden=true;
+            slot.replaceChildren(itemDiv);addCellSelect(itemDiv,item,q,exam);return;
+          }
+          addChoice(itemDiv,item,q,exam);
+          if(part.type === "essay"){
+            const workspace = document.createElement("div");
+            workspace.className = "essay-workspace";
+
+            const textarea = document.createElement("textarea");
+            textarea.className = "essay-textarea";
+            textarea.placeholder = item.placeholder || "اكتب إجابتك المقالية بالتفصيل هنا، أو أرفق صورة لإجابتك المكتوبة بخط اليد أدناه...";
+            textarea.disabled = locked(q,exam); textarea.placeholder="مساحة اختيارية لخطوات الحل"; textarea.value = (userState.notes || {})[item.id] || "";
+            textarea.oninput = (e) => {
+              (userState.notes ||= {})[item.id] = e.target.value;
+              saveToStorage(false);
+              updateStatsAndNav();
+            };
+            workspace.appendChild(textarea);
+
+            const uploadBar = document.createElement("div");
+            uploadBar.className = "upload-controls";
+
+            const fileInputId = `file_${item.id}`;
+            uploadBar.innerHTML = `
+              <label for="${fileInputId}" class="upload-btn">
+                📷 إرفاق صورة للإجابة المكتوبة بخط اليد (يمكن اختيار أكثر من صورة)
+              </label>
+              <input type="file" id="${fileInputId}" accept="image/*" multiple style="display:none;">
+              <span style="font-size:0.82rem; color:#64748b;">يدعم التصوير من الهاتف أو رفع الصور من الجهاز</span>
+            `;
+            if(!locked(q,exam)) workspace.appendChild(uploadBar);
+
+            const previewsDiv = document.createElement("div");
+            previewsDiv.className = "image-previews";
+            const imgs = userState.essayImages[item.id] || [];
+            imgs.forEach((src, imgIdx) => {
+              const card = document.createElement("div");
+              card.className = "preview-card";
+              card.innerHTML = `
+                <img src="${src}" alt="إجابة الطالب" onclick="zoomImage('${src}')">
+                <button class="remove-img-btn" title="حذف الصورة" onclick="removeEssayImage('${item.id}', ${imgIdx})">×</button>
+              `;
+              if(locked(q,exam)) card.querySelector("button").remove(); previewsDiv.appendChild(card);
+            });
+            workspace.appendChild(previewsDiv);
+
+            itemDiv.appendChild(workspace);
+
+            setTimeout(() => {
+              const fi = document.getElementById(fileInputId);
+              if (fi) {
+                fi.onchange = (e) => handleImageUpload(item.id, e.target.files);
+              }
+            }, 0);
+          }
+
+          qBlock.appendChild(itemDiv);
+        });
+      });
+
+      finishQuestion(qBlock,q,exam);
+      container.appendChild(qBlock);
+    });
+  });
+
+  updateStatsAndNav(); window.adminDecorate?.();
+}
+
+function handleImageUpload(itemId, files) {
+  if (!files || !files.length) return;
+  if (!userState.essayImages[itemId]) userState.essayImages[itemId] = [];
+
+  Array.from(files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxDim = 1200;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        userState.essayImages[itemId].push(compressedDataUrl);
+        saveToStorage(false);
+        renderCurrentExam();
+        showToast("📷 تم إرفاق صورة الإجابة بنجاح");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeEssayImage(itemId, imgIndex) {
+  if (userState.essayImages[itemId]) {
+    userState.essayImages[itemId].splice(imgIndex, 1);
+    saveToStorage(false);
+    renderCurrentExam();
+  }
+}
+
+function zoomImage(src) {
+  document.getElementById("zoomedImg").src = src;
+  document.getElementById("imageZoomModal").classList.add("open");
+}
+
+// ============================================================================
+// الإحصاءات وشريط التنقل الجانبي
+// ============================================================================
+function isItemAnswered(item){return Number.isInteger(userState.answers[item.id]) && !!item.options[userState.answers[item.id]];}
+function updateStatsAndNav() {
+  const exam = getActiveExamsList()[currentExamIndex];
+  let totalItems = 0;
+  let answeredItems = 0;
+
+  const navList = document.getElementById("questionNavList");
+  navList.innerHTML = "";
+
+  exam.sections.forEach(sec => {
+    sec.questions.forEach(q => {
+      if(omitted(q,exam))return;
+      let qTotal = 0;
+      let qAnswered = 0;
+      q.parts.forEach(part => {
+        part.items.forEach(item => {
+          totalItems++;
+          qTotal++;
+          if (isItemAnswered(item, part.type)) {
+            answeredItems++;
+            qAnswered++;
+          }
+        });
+      });
+
+      const navBtn = document.createElement("button");
+      navBtn.className = "nav-item";
+      const allDone = qAnswered === qTotal;
+      navBtn.innerHTML = `
+        <span><strong>${q.title}</strong></span>
+        <span class="nav-badge ${allDone ? "done" : "pending"}">${qAnswered} / ${qTotal}</span>
+      `;
+      navBtn.onclick = () => {
+        const target = document.getElementById(`block_${q.id}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      navList.appendChild(navBtn);
+    });
+  });
+
+  document.getElementById("answeredCount").textContent = answeredItems;
+  document.getElementById("unansweredCount").textContent = totalItems - answeredItems;
+}
+
+// ============================================================================
+// المراجعة والتسليم
+// ============================================================================
+const byId=id=>document.getElementById(id);
+const active=()=>getActiveExamsList()[currentExamIndex];
+const modeLabel={now:"التصحيح بعد اختيار الإجابة",question:"عرض الحل بعد إكمال فروع السؤال",exam:"عرض الحل بعد تسليم الاختبار"};
+const order={};
+const allItems=q=>q.parts.flatMap(p=>p.items);
+const done=e=>!!userState.done?.[e.id];
+const locked=(q,e)=>done(e)||!!userState.opened?.[q.id];
+const omitted=(q,e)=>userState.omit?.[e.id]===q.id;
+function applyStyle(){
+  byId("customStyle").textContent='.exam-paper :is(.item-text,.choice,summary,.choice-list button,.diagram-box,.solution) {'+
+  (book.size?'font-size:'+Number(book.size)+'px!important;':'')+
+  (/^#[0-9a-f]{6}$/i.test(book.color)?'color:'+book.color+'!important;':'')+'}';
+}
+function button(label,action,cls="btn btn-outline"){
+  const el=document.createElement("button");el.type="button";el.className=cls;el.textContent=label;el.onclick=action;return el;
+}
+function optionOrder(i){
+  if(!order[i.id]){
+    const a=i.options.map((_,n)=>n);
+    for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]];}
+    order[i.id]=a;
+  }
+  return order[i.id];
+}
+function feedback(i){
+ const good=userState.answers[i.id]===i.correct;
+ return '<div class="solution '+(good?'right':'wrong')+'"><b>'+(good?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+'</b><br>الإجابة النموذجية<br>'+i.options[i.correct]+'</div>';
+}
+function addChoice(container,i,q,e){
+ const box=document.createElement('details');box.className='choice';
+ const label=document.createElement('summary');const answered=isItemAnswered(i);
+ label.innerHTML=answered?i.options[userState.answers[i.id]]:'اختر الإجابة';box.append(label);
+ if(locked(q,e)||omitted(q,e)){label.onclick=ev=>ev.preventDefault();}
+ else {
+  const list=document.createElement('div');list.className='choice-list';
+  for(const idx of optionOrder(i)){
+   const b=button('',()=>{userState.answers[i.id]=idx;saveToStorage();renderCurrentExam();byId('item_'+i.id).querySelector('summary').focus({preventScroll:true});});
+   b.innerHTML=i.options[idx];list.append(b);
+  }
+  box.append(list);
+ }
+ container.append(box);
+ if(answered&&(book.mode==='now'||locked(q,e)))container.insertAdjacentHTML('beforeend',feedback(i));
+}
+function addCellSelect(container,item,q,exam){
+ const select=document.createElement('select');
+ select.setAttribute('aria-label',container.querySelector('.item-text').textContent);
+ select.add(new Option('اختر الإجابة',''));
+ for(const index of optionOrder(item)){
+  const plain=document.createElement('span');plain.innerHTML=item.options[index];
+  select.add(new Option(plain.textContent,String(index)));
+ }
+ select.value=isItemAnswered(item)?String(userState.answers[item.id]):'';
+ select.disabled=locked(q,exam)||omitted(q,exam);
+ select.onchange=()=>{
+  if(select.value==='')delete userState.answers[item.id];
+  else userState.answers[item.id]=Number(select.value);
+  saveToStorage();renderCurrentExam();
+  byId('item_'+item.id)?.querySelector('select')?.focus({preventScroll:true});
+ };
+ container.append(select);
+ if(isItemAnswered(item)&&(book.mode==='now'||locked(q,exam)))container.insertAdjacentHTML('beforeend',feedback(item));
+}
+function finishQuestion(block,q,e){
+ if(omitted(q,e)){block.hidden=true;return;}
+ if(book.mode==='question'&&!locked(q,e)){
+  const b=button('عرض إجابات السؤال بجميع فروعه',()=>{if(!allItems(q).every(isItemAnswered))return;
+   (userState.opened ||= {})[q.id]=true;saveToStorage();renderCurrentExam();});
+  b.disabled=!allItems(q).every(isItemAnswered);block.append(b);
+ }
+}
+function optionalPicker(banner,s,e){
+ if(!s.optional)return;
+ const label=document.createElement('label');label.className='omit';label.append('السؤال المقالي المتروك ');
+ const select=document.createElement('select');
+ select.add(new Option('حدد السؤال الذي ستتركه',''));
+ s.questions.forEach(q=>select.add(new Option(q.title,q.id)));select.value=userState.omit?.[e.id]||'';
+ select.disabled=done(e);select.onchange=()=>{(userState.omit ||= {})[e.id]=select.value;saveToStorage();renderCurrentExam();};
+ label.append(select);banner.append(label);
+}
+function completeExam(){
+ const e=active();
+ for(const s of e.sections){
+  if(s.optional&&!s.questions.some(q=>omitted(q,e))){alert('حدد السؤال المقالي المتروك أولًا.');return false;}
+  for(const q of s.questions){
+   if(omitted(q,e))continue;
+   const i=allItems(q).find(i=>!isItemAnswered(i));
+   if(i){closeModal();alert('أكمل الإجابات المطلوبة قبل التسليم.');byId('item_'+i.id).scrollIntoView({block:'center'});return false;}
+  }
+ }
+ return true;
+}
+function escapeText(v){const el=document.createElement('span');el.textContent=v||'';return el.innerHTML;}
+function buildReviewHTML(final=false){
+ const e=active();let total=0,score=0;
+ const rows=e.sections.flatMap(s=>s.questions.filter(q=>!omitted(q,e)).map(q=>{
+  return '<h3>'+escapeText(q.title)+'</h3>'+q.parts.map(p=>'<h4>'+p.partTitle+'</h4>'+p.items.map(i=>{
+   total++;if(userState.answers[i.id]===i.correct)score++;
+   return '<div class="review-row"><b>'+i.text+'</b><div>إجابتك: '+(isItemAnswered(i)?i.options[userState.answers[i.id]]:'لم تُجب بعد')+'</div>'+
+   ((final||locked(q,e)||book.mode==='now')&&isItemAnswered(i)?feedback(i):'')+
+   (userState.notes?.[i.id]?'<p>'+escapeText(userState.notes[i.id])+'</p>':'')+
+   (userState.essayImages[i.id]||[]).filter(x=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x)).map(x=>'<img style="max-width:160px" src="'+x+'">').join('')+'</div>';}).join('')).join('');
+ })).join('');
+ return '<h3>منصة المثالي</h3><b>'+e.header.title+'</b><p>'+[userState.studentName,userState.studentClass,userState.studentId].filter(Boolean).map(escapeText).join(' · ')+'</p>'+
+ (final||done(e)?'<h3>البنود الصحيحة: '+score+' من '+total+' ('+Math.round(100*score/total)+'٪)</h3>':'')+rows;
+}
+
+function openReviewModal() {
+  document.getElementById("modalTitle").textContent = "🔍 مراجعة الإجابات قبل التسليم";
+  document.getElementById("modalBody").innerHTML = buildReviewHTML(false);
+  document.getElementById("modalFooter").innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">العودة للامتحان والتعديل</button>
+    <button class="btn btn-danger" onclick="submitExam()">✅ تأكيد تسليم الامتحان</button>
+  `;
+  document.getElementById("reviewModal").classList.add("open");
+}
+
+function submitExam() {
+  if(!completeExam())return; (userState.done ||= {})[active().id]=true; renderCurrentExam();
+  saveToStorage(false);
+  document.getElementById("modalTitle").textContent = "📄 تقرير تسليم الامتحان الإلكتروني";
+  document.getElementById("modalBody").innerHTML = buildReviewHTML(true);
+  document.getElementById("modalFooter").innerHTML = `
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ طباعة / حفظ ورقة الإجابة PDF</button>
+    <button class="btn btn-outline" onclick="closeModal()">إغلاق</button>
+  `;
+  document.getElementById("reviewModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("reviewModal").classList.remove("open");
+}
+
+function clearCurrentExam() {
+  if (!confirm("هل أنت متأكد من مسح جميع إجاباتك وصورك في هذا الامتحان فقط؟")) return;
+  const exam = getActiveExamsList()[currentExamIndex];
+  delete (userState.done||{})[exam.id]; delete (userState.omit||{})[exam.id];
+  exam.sections.forEach(sec => {
+    sec.questions.forEach(q => {
+      delete (userState.opened||{})[q.id];
+      q.parts.forEach(part => {
+        part.items.forEach(item => {
+          delete (userState.notes||{})[item.id];delete order[item.id];
+          delete userState.answers[item.id];
+          delete userState.essayImages[item.id];
+        });
+      });
+    });
+  });
+  saveToStorage(false);
+  renderCurrentExam();
+  showToast("🗑️ تم مسح إجابات الامتحان الحالي");
+}
+
+// ============================================================================
+// التهيئة عند التشغيل
+// ============================================================================
+window.addEventListener("DOMContentLoaded", () => {
+  window.adminInit?.(); applyStyle(); loadFromStorage();
+  if(book.singleGrade){
+    byId('headerSubtitle').textContent=ALL_GRADES_DATA[currentGrade].label;
+    if(currentGrade!=='grade11')document.body.classList.add(currentGrade.replace('grade','grade-'));
+  }
+  renderExamTabs();
+  renderCurrentExam();
+  updateTimerUI();
+  startTimer();
+});
+</script>
+
+
+
+</body></html>
