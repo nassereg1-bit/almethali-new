@@ -1,0 +1,18 @@
+إعداد إحصاءات المثالي
+أضف المقطع التالي داخل match /databases/{database}/documents في قواعد Firestore الحالية، دون حذف القواعد السابقة. استبدل YOUR_ADMIN_UID بمعرف المدير الفعلي من Authentication. تأكد من عدم وجود قاعدة عامة تسمح بالقراءة أو الكتابة لهذا المسار.
+
+match /visitorAnalytics/{eventId} {
+ allow read: if request.auth != null && request.auth.uid == "YOUR_ADMIN_UID";
+ allow create: if request.resource.data.keys().hasOnly(['kind','label','grade','type','term','session','day','at'])
+ && request.resource.data.kind in ['page','open','active']
+ && request.resource.data.label is string && request.resource.data.label.size() <= 180
+ && request.resource.data.grade in [0,10,11,12]
+ && request.resource.data.type in ['', 'lesson','short','final','bank','memo']
+ && request.resource.data.term in [0,1,2]
+ && request.resource.data.session is string && request.resource.data.session.size() == 36
+ && request.resource.data.day is string && request.resource.data.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+ && request.resource.data.at == request.time;
+ allow update, delete: if false;
+}
+
+البيانات اختيارية ومجهولة، الجلسة لكل تبويب/يوم وليست شخصًا فريدًا. لا يتم تتبع ما داخل الملفات الخارجية. يمكن رفض الإحصاءات من تذييل الموقع. البيانات تبدأ بعد النشر وتفعيل القواعد. الكتابة العامة قابلة للتلاعب؛ يوصى بتفعيل App Check ومراقبة الحصص وحذف البيانات القديمة دوريًا من Firebase Console.
