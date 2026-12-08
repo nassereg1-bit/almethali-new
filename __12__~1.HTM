@@ -11094,7 +11094,7 @@ function updateGamificationUI() {
     }
 }
 
-function formatChemHTML(text) {
+function formatChemHTMLRaw(text) {
     if (!text) return "";
     let s = String(text);
     s = s.replace(/\b(SO4|PO4|HPO4|CO3)\^(\d+[+\-])(?:\((aq|g|l|s)\))?/g, function(_, body, charge, state) {
@@ -11128,6 +11128,17 @@ function formatChemHTML(text) {
     s = s.replace(/\b([PVT])([12T])\b/g, '<span class="chem-ltr" dir="ltr">$1<sub>$2</sub></span>');
     s = s.replace(/([A-Z][a-z]?|\))(\d+)/g, '$1<sub>$2</sub>');
     return s;
+}
+
+function formatChemHTML(text) {
+    if (!text) return "";
+    return String(text).split('\n').map(line => line.split(/([\u0600-\u06FF]+(?:[ \t]+[\u0600-\u06FF]+)*)/g).map(part => {
+        if (/[\u0600-\u06FF]/.test(part)) return part;
+        if (!/[A-Za-z0-9]/.test(part)) return part;
+        const m = part.match(/^(\s*)(.*?)(\s*)$/);
+        if (!m) return formatChemHTMLRaw(part);
+        return m[1] + '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;text-align:left">' + formatChemHTMLRaw(m[2]) + '</span>' + m[3];
+    }).join('')).join('\n');
 }
 
 function formatChemUnicode(text) {
