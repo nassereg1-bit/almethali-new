@@ -11149,6 +11149,9 @@ function formatChemUnicode(text) {
     const toSub = str => str.split('').map(c => subMap[c] || c).join('');
     const toSup = str => str.split('').map(c => supMap[c] || c).join('');
     let s = String(text);
+    // Scientific notation must remain one LTR unit in Arabic dropdowns.
+    s = s.replace(/(\d+(?:\.\d+)?\s*×\s*10)\^([+\-]?\d+)/g,
+      (_, base, exponent) => '\u2066' + base + toSup(exponent) + '\u2069');
     s = s.replace(/\b(SO4|PO4|HPO4|CO3)\^(\d+)([+\-])/g, (_, body, num, sign) => {
         let fBody = body.replace(/([A-Z][a-z]?)(\d+)/g, (__, p1, p2) => p1 + toSub(p2));
         return LRM + fBody + toSup(num + sign) + LRM;
@@ -11676,7 +11679,7 @@ function renderQuestion() {
                         optsHtml += `<option value="${escapedVal}">${formatChemUnicode(opt)}</option>`;
                     });
                     const escapedAns = cell.answer.replace(/"/g, '&quot;');
-                    tblHtml += `<td><select class="table-select" data-answer="${escapedAns}" ${(prevRecord && isStudentView) ? 'disabled' : ''}>${optsHtml}</select></td>`;
+                    tblHtml += `<td><select class="table-select" dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate" data-answer="${escapedAns}" ${(prevRecord && isStudentView) ? 'disabled' : ''}>${optsHtml}</select></td>`;
                 } else {
                     tblHtml += `<td class="static-cell">${formatChemHTML(cell)}</td>`;
                 }
