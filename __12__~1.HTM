@@ -1390,7 +1390,30 @@
             border-top: 1px solid #cbd5e1;
         }
 </style>
-<style id="methali-a4-v2">@media print{@page{size:A4 portrait;margin:10mm}html,body{width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:white!important}main,.container,.exam-container,.page-content{max-width:100%!important;width:auto!important;overflow:visible!important;box-shadow:none!important} .question-item,.question-part,.part-block,.q-item,tr,svg,img{break-inside:avoid;page-break-inside:avoid} .question-card{break-inside:auto!important;page-break-inside:auto!important} h1,h2,h3,h4,.part-header{break-after:avoid} img,svg{max-width:100%!important} table{max-width:100%;border-collapse:collapse} thead{display:table-header-group} .chem{direction:ltr;unicode-bidi:isolate} .no-print,#methali-timer{display:none!important} }</style></head>
+<style id="almethali-print-and-headings-v3">
+/* Consistent accessible question headings */
+.question-title, .question-header, .question-heading, .q-title, .q-header,
+.question-card > h2, .question-card > h3, .question-block > h3 {
+ background: #eaf3fc !important; color: #174a78 !important;
+ border-right: 4px solid #4286b8 !important; border-radius: 7px !important;
+ padding: 9px 12px !important; -webkit-print-color-adjust: exact !important;
+ print-color-adjust: exact !important;
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+ html, body { background: white !important; max-width: none !important; }
+ *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+ .question-card, .question-block, .question-item, .exam-question,
+ table, tr, figure, svg, .exercise, .problem, .page, .print-page {
+   break-inside: avoid !important; page-break-inside: avoid !important;
+ }
+ .question-title, .question-header, .question-heading, .q-title, .q-header,
+ h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+ img, svg, canvas, table { max-width: 100% !important; }
+ .question-card { box-shadow: none !important; }
+}
+</style>
+</head>
 <body class="protected-mode student-readonly-mode">
 
 <canvas id="molecules-canvas" width="1912" height="1148"></canvas>
@@ -12785,6 +12808,30 @@ window.onload = () => {
 (()=>{const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const img=s=>s?`<img src="${esc(s)}">`:'';const blank='<span class="mp-blank">........................</span>';const answer=s=>`<div class="mp-answer">${s}</div>`;const opt=o=>typeof o==='string'?o:(o?.text||'')+img(o?.img);const labels={term:'المصطلحات العلمية',tf:'صح أو خطأ',fill:'أكمل الفراغات',mcq:'اختيار من متعدد',reason:'علل',whatif:'ماذا يحدث',problem:'المسائل الحسابية',table:'المقارنات والجداول',eqwrite:'المعادلات الكيميائية',visual:'الأشكال والرسومات',hess:'قانون هس',essay:'أسئلة مقالية',correct:'صحح ما تحته خط',matching:'التوصيل',other:'أسئلة أخرى'};
 const classify=(t,title='')=>{if(t==='essay'||t==='essay_list'){if(/علل|تعليل/.test(title))return 'reason';if(/يحدث|تتوقع/.test(title))return 'whatif';if(/مسائل|حساب/.test(title))return 'problem';if(/معادلات/.test(title))return 'eqwrite';return 'essay'}return ({term_table:'term',true_false:'tf',fill_blanks:'fill',mcq_list:'mcq',comparison_tables:'table',matching_table:'matching',what_happens:'whatif',correct_underlined:'correct',image_question_list:'visual'})[t]|| (t.startsWith('custom_')?'visual':t)};
 const css=`@page{size:A4;margin:13mm}body{font-family:Tajawal,Arial,sans-serif;color:#111;background:white;direction:rtl;font-size:14px;line-height:1.65}h1{font-size:21px;text-align:center}h2{font-size:17px;border-bottom:1px solid #aaa}article{margin:0 0 12px;padding:8px;border-bottom:1px solid #ddd;break-inside:avoid}table{border-collapse:collapse;width:100%;max-width:100%}td,th{border:1px solid #777;padding:5px}tr{break-inside:avoid}img,svg{max-width:100%;height:auto;max-height:220px;object-fit:contain} .mp-answer{color:#14532d;margin-top:5px} .mp-blank{display:inline-block;min-width:65px} .chem{direction:ltr;unicode-bidi:isolate;display:inline-block} .mcq-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px} .model-ans{display:block!important} .q-group-title{font-weight:bold} .diagram-container{max-width:100%} @media print{button{display:none}}`;
-const kind=q=>{if(/القائمة|توصيل/.test(q.categoryTitle))return 'matching';if(/معادلات/.test(q.categoryTitle))return 'eqwrite';return classify(q.type,q.categoryTitle)};const getTypes=()=>questionsData.map(kind);function build(k,yes){const f=x=>formatChemHTML(String(x??'')).replace(/\n/g,'<br>');return questionsData.filter(q=>k==='all'||kind(q)===k).map(q=>{const choices=q.type==='mcq'?(q.options||[]).map((o,i)=>'<div>□ '+f(o)+img(q.optionImages?.[i])+(yes&&o===q.answer?' ✓':'')+'</div>').join(''):'';const table=q.tableData?'<table><thead><tr>'+q.tableData.headers.map(h=>'<th>'+f(h)+'</th>').join('')+'</tr></thead><tbody>'+q.tableData.rows.map(r=>'<tr>'+r.map(c=>'<td>'+(typeof c==='object'&&c!==null?(yes?f(c.answer):blank):f(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';return `<article><strong>${f(q.categoryTitle)}</strong><div>${f(q.question)}</div>${img(q.imageUrl)||q.diagramSvg||''}${choices}${table}${yes?answer(f(q.answer)+img(q.answerImageUrl)):(!choices&&!table?'<p>........................................................................</p>':'')}</article>`}).join('')}function mount(){const host=document.getElementById('app-quiz-wrapper');if(!host)return;const bar=document.createElement('div');bar.style.cssText='padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eaf2ff;color:#123;border-radius:8px;position:relative;z-index:5';bar.innerHTML='<strong>🖨️ الطباعة المخصصة</strong><select aria-label="نوع الأسئلة"></select><select aria-label="الإجابات"><option value="0">بدون إجابات</option><option value="1">بالإجابات النموذجية</option></select><button type="button">طباعة A4</button>';const [type,mode]=bar.querySelectorAll('select');function refresh(){const old=type.value;type.replaceChildren(new Option('جميع أنواع الأسئلة','all'));for(const k of new Set(getTypes()))type.add(new Option(labels[k]||k,k));if([...type.options].some(o=>o.value===old))type.value=old}refresh();type.addEventListener('focus',refresh);bar.querySelector('button').onclick=()=>{try{const yes=mode.value==='1',k=type.value;const content=build(k,yes);if(!content){alert('لا توجد أسئلة مطابقة');return}const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>منصة المثالي - الطباعة المخصصة</title><style>'+css+'</style></head><body><button onclick="window.print()">طباعة / حفظ PDF</button><h1>منصة المثالي – بنك الكيمياء – '+'الصف الثاني عشر العلمي'+'</h1><h2>'+esc(type.selectedOptions[0].text)+' – '+(yes?'بالإجابات النموذجية':'بدون إجابات')+'</h2>'+content+'</body></html>');w.document.close();}catch(e){console.error(e);alert('تعذر تجهيز الطباعة');}};host.prepend(bar)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();
+const kind=q=>{if(/القائمة|توصيل/.test(q.categoryTitle))return 'matching';if(/معادلات/.test(q.categoryTitle))return 'eqwrite';return classify(q.type,q.categoryTitle)};const getTypes=()=>questionsData.map(kind);function build(k,yes){const f=x=>formatChemHTML(String(x??'')).replace(/\n/g,'<br>');return questionsData.filter(q=>k==='all'||kind(q)===k).map(q=>{const choices=q.type==='mcq'?(q.options||[]).map((o,i)=>'<div>□ '+f(o)+img(q.optionImages?.[i])+(yes&&o===q.answer?' ✓':'')+'</div>').join(''):'';const table=q.tableData?'<table><thead><tr>'+q.tableData.headers.map(h=>'<th>'+f(h)+'</th>').join('')+'</tr></thead><tbody>'+q.tableData.rows.map(r=>'<tr>'+r.map(c=>'<td>'+(typeof c==='object'&&c!==null?(yes?f(c.answer):blank):f(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';return `<article><strong>${f(q.categoryTitle)}</strong><div>${f(q.question)}</div>${img(q.imageUrl)||q.diagramSvg||''}${choices}${table}${yes?answer(f(q.answer)+img(q.answerImageUrl)):(!choices&&!table?'<p>........................................................................</p>':'')}</article>`}).join('')}function mount(){const host=document.getElementById('app-quiz-wrapper');if(!host)return;const bar=document.createElement('div');bar.style.cssText='padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eaf2ff;color:#123;border-radius:8px;position:relative;z-index:5';bar.innerHTML='<strong>🖨️ الطباعة المخصصة</strong><select aria-label="نوع الأسئلة"></select><select aria-label="الإجابات"><option value="0">بدون إجابات</option><option value="1">بالإجابات النموذجية</option></select><button type="button">طباعة A4</button>';const [type,mode]=bar.querySelectorAll('select');function refresh(){const old=type.value;type.replaceChildren(new Option('جميع أنواع الأسئلة','all'));for(const k of new Set(getTypes()))type.add(new Option(labels[k]||k,k));if([...type.options].some(o=>o.value===old))type.value=old}refresh();type.addEventListener('focus',refresh);bar.querySelector('button').onclick=()=>{try{const yes=mode.value==='1',k=type.value;const content=build(k,yes);if(!content){alert('لا توجد أسئلة مطابقة');return}const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>منصة المثالي - الطباعة المخصصة</title><style>'+css+'</style></head><body><button onclick="window.print()">طباعة / حفظ PDF</button><h1>منصة المثالي – بنك الكيمياء – '+'الصف الثاني عشر العلمي'+'</h1><h2>'+esc(type.selectedOptions[0].text)+' – '+(yes?'بالإجابات النموذجية':'بدون إجابات')+'</h2>'+content+'<script id="almethali-print-fit-v3">
+/* Fit oversized individual questions to the printable A4 height. */
+(function(){
+ let touched=[];
+ function restore(){touched.forEach(([el,z])=>{el.style.zoom=z;});touched=[];}
+ function fit(){
+  restore();
+  const pxPerMm=96/25.4, maxHeight=281*pxPerMm;
+  const selectors='.question-card, .question-block, .exam-question, .print-page';
+  document.querySelectorAll(selectors).forEach(el=>{
+   if(el.closest('.question-card .question-block, .question-card .exam-question'))return;
+   const rect=el.getBoundingClientRect();
+   if(rect.height>maxHeight && rect.width>0){
+     const scale=Math.max(.30,Math.min(1,maxHeight/rect.height*.96));
+     touched.push([el,el.style.zoom]);el.style.zoom=String(scale);
+   }
+  });
+ }
+ window.addEventListener('beforeprint',fit);
+ window.addEventListener('afterprint',restore);
+ if(window.matchMedia){const mq=window.matchMedia('print');
+  if(mq.addEventListener)mq.addEventListener('change',e=>e.matches?fit():restore());}
+})();
+</script>
+</body></html>');w.document.close();}catch(e){console.error(e);alert('تعذر تجهيز الطباعة');}};host.prepend(bar)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();
 </script>
 </body></html>

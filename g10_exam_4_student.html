@@ -1015,7 +1015,30 @@
       .question-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
     }
   </style>
-<style id="methali-a4-v2">@media print{@page{size:A4 portrait;margin:10mm}html,body{width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:white!important}main,.container,.exam-container,.page-content{max-width:100%!important;width:auto!important;overflow:visible!important;box-shadow:none!important} .question-item,.question-part,.part-block,.q-item,tr,svg,img{break-inside:avoid;page-break-inside:avoid} .question-card{break-inside:auto!important;page-break-inside:auto!important} h1,h2,h3,h4,.part-header{break-after:avoid} img,svg{max-width:100%!important} table{max-width:100%;border-collapse:collapse} thead{display:table-header-group} .chem{direction:ltr;unicode-bidi:isolate} .no-print,#methali-timer{display:none!important} }</style></head>
+<style id="almethali-print-and-headings-v3">
+/* Consistent accessible question headings */
+.question-title, .question-header, .question-heading, .q-title, .q-header,
+.question-card > h2, .question-card > h3, .question-block > h3 {
+ background: #eaf3fc !important; color: #174a78 !important;
+ border-right: 4px solid #4286b8 !important; border-radius: 7px !important;
+ padding: 9px 12px !important; -webkit-print-color-adjust: exact !important;
+ print-color-adjust: exact !important;
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+ html, body { background: white !important; max-width: none !important; }
+ *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+ .question-card, .question-block, .question-item, .exam-question,
+ table, tr, figure, svg, .exercise, .problem, .page, .print-page {
+   break-inside: avoid !important; page-break-inside: avoid !important;
+ }
+ .question-title, .question-header, .question-heading, .q-title, .q-header,
+ h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+ img, svg, canvas, table { max-width: 100% !important; }
+ .question-card { box-shadow: none !important; }
+}
+</style>
+</head>
 <body class="mode-student">
 
   <!-- الشريط العلوي للمنصة -->
@@ -7645,4 +7668,28 @@
         }
         renderCurrentExam();
       });
-    </script></body></html>
+    </script><script id="almethali-print-fit-v3">
+/* Fit oversized individual questions to the printable A4 height. */
+(function(){
+ let touched=[];
+ function restore(){touched.forEach(([el,z])=>{el.style.zoom=z;});touched=[];}
+ function fit(){
+  restore();
+  const pxPerMm=96/25.4, maxHeight=281*pxPerMm;
+  const selectors='.question-card, .question-block, .exam-question, .print-page';
+  document.querySelectorAll(selectors).forEach(el=>{
+   if(el.closest('.question-card .question-block, .question-card .exam-question'))return;
+   const rect=el.getBoundingClientRect();
+   if(rect.height>maxHeight && rect.width>0){
+     const scale=Math.max(.30,Math.min(1,maxHeight/rect.height*.96));
+     touched.push([el,el.style.zoom]);el.style.zoom=String(scale);
+   }
+  });
+ }
+ window.addEventListener('beforeprint',fit);
+ window.addEventListener('afterprint',restore);
+ if(window.matchMedia){const mq=window.matchMedia('print');
+  if(mq.addEventListener)mq.addEventListener('change',e=>e.matches?fit():restore());}
+})();
+</script>
+</body></html>

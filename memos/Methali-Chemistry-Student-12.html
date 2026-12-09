@@ -924,7 +924,30 @@
 <style>.diagram-box{overflow-x:auto}.sub-item.cell-entry{display:inline-block;border:0;background:transparent;margin:0;padding:2px;max-width:100%}.cell-entry select{width:100%;max-width:25em;min-width:6em;font:inherit;color:inherit;border:1px solid #879ba5;border-radius:5px;padding:.32em;background:white}.cell-entry .solution{font-size:.9em}.cell-entry .edit-link{font-size:.75em}.cell-entry [hidden]{display:none!important}</style><style id="printCSS">
 .print-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.print-sheet{direction:rtl;color:#000;background:white;font:12pt/1.45 Arial,sans-serif;width:190mm}.print-sheet *{box-sizing:border-box;color:#000!important;box-shadow:none!important}.print-sheet .pp{width:190mm;break-after:page}.print-sheet .pp:last-child{break-after:auto}.print-sheet .unit{break-inside:avoid;margin:0 0 3mm}.print-sheet h2,.print-sheet h3,.print-sheet h4{margin:0 0 2mm;font-size:13pt}.print-sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm}.print-sheet .ans{white-space:pre-wrap;border-bottom:1px dotted #777;min-height:8mm;margin-top:1mm}.print-sheet .essay{min-height:16mm}.print-sheet table{width:100%;border-collapse:collapse;break-inside:avoid}.print-sheet td,.print-sheet th{border:1px solid #555;padding:2mm;text-align:center}.print-sheet img,.print-sheet svg{max-width:100%;height:auto}.print-sheet .chem{direction:ltr;unicode-bidi:isolate}.print-sheet .blank{visibility:hidden}.print-sheet .pagehead{border-bottom:1px solid #333;margin-bottom:3mm;padding-bottom:2mm}.print-sheet .unit *{overflow-wrap:break-word}
 @page{size:A4 portrait;margin:10mm}@media print{body.printing> :not(#printRoot){display:none!important}body.printing{margin:0!important;background:white!important}#printRoot{position:static!important;display:block!important}.print-sheet .pp{break-after:page}.print-sheet .pp:last-child{break-after:auto}}
-</style><style id="scienceCSS">.science-ltr{direction:ltr;unicode-bidi:isolate;display:inline;white-space:normal}.chem{direction:ltr;unicode-bidi:isolate}</style><style id="methali-a4-v2">@media print{@page{size:A4 portrait;margin:10mm}html,body{width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:white!important}main,.container,.exam-container,.page-content{max-width:100%!important;width:auto!important;overflow:visible!important;box-shadow:none!important} .question-item,.question-part,.part-block,.q-item,tr,svg,img{break-inside:avoid;page-break-inside:avoid} .question-card{break-inside:auto!important;page-break-inside:auto!important} h1,h2,h3,h4,.part-header{break-after:avoid} img,svg{max-width:100%!important} table{max-width:100%;border-collapse:collapse} thead{display:table-header-group} .chem{direction:ltr;unicode-bidi:isolate} .no-print,#methali-timer{display:none!important} }</style></head>
+</style><style id="scienceCSS">.science-ltr{direction:ltr;unicode-bidi:isolate;display:inline;white-space:normal}.chem{direction:ltr;unicode-bidi:isolate}</style><style id="almethali-print-and-headings-v3">
+/* Consistent accessible question headings */
+.question-title, .question-header, .question-heading, .q-title, .q-header,
+.question-card > h2, .question-card > h3, .question-block > h3 {
+ background: #eaf3fc !important; color: #174a78 !important;
+ border-right: 4px solid #4286b8 !important; border-radius: 7px !important;
+ padding: 9px 12px !important; -webkit-print-color-adjust: exact !important;
+ print-color-adjust: exact !important;
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+ html, body { background: white !important; max-width: none !important; }
+ *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+ .question-card, .question-block, .question-item, .exam-question,
+ table, tr, figure, svg, .exercise, .problem, .page, .print-page {
+   break-inside: avoid !important; page-break-inside: avoid !important;
+ }
+ .question-title, .question-header, .question-heading, .q-title, .q-header,
+ h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+ img, svg, canvas, table { max-width: 100% !important; }
+ .question-card { box-shadow: none !important; }
+}
+</style>
+</head>
 <body>
 
 <header>
@@ -1647,4 +1670,28 @@ const originalRenderScience=renderCurrentExam;renderCurrentExam=function(...args
 const originalReviewScience=buildReviewHTML;buildReviewHTML=function(...args){const box=document.createElement('div');box.innerHTML=originalReviewScience.apply(this,args);scienceDirection(box);return box.innerHTML;};
 </script>
 
-<style>.mp-bar{position:fixed;bottom:18px;left:18px;z-index:9999;background:#fff;color:#172554;border:1px solid #94a3b8;border-radius:12px;padding:8px;box-shadow:0 4px 18px #0003;max-width:90vw;direction:rtl}.mp-bar button,.mp-bar select{font:inherit;padding:7px;margin:3px;border:1px solid #94a3b8;border-radius:6px}.mp-bar button{background:#164e63;color:white;cursor:pointer}.mp-bar [hidden]{display:none!important}#mp-root{display:none}@media print{@page{size:A4;margin:12mm}body:has(#mp-root){display:block!important;overflow:visible!important;height:auto!important;background:white!important}body:has(#mp-root)>*:not(#mp-root){display:none!important}#mp-root{display:block!important;position:static!important;color:#111;background:white;font:14px Tajawal,Arial,sans-serif;line-height:1.6;width:100%;height:auto;overflow:visible}#mp-root *{max-width:100%;box-shadow:none!important}#mp-root .section-view{display:block!important}#mp-root .mp-item,#mp-root .question-item,#mp-root tr{break-inside:avoid}#mp-root h2,#mp-root h3,#mp-root h4{break-after:avoid}#mp-root table{width:100%;border-collapse:collapse}#mp-root td,#mp-root th{border:1px solid #777;padding:5px}#mp-root thead{display:table-header-group}#mp-root .mp-answer{border-bottom:1px dotted #888;padding:5px;color:#111}#mp-root img,#mp-root svg{max-width:100%;height:auto}#mp-root .chem{direction:ltr;unicode-bidi:isolate}#mp-root .model-answer-box{display:block!important}#mp-root .mp-item{margin:8px 0;padding:5px;border-bottom:1px solid #ddd}}</style><script>(()=>{const b=document.createElement('div');b.className='mp-bar';b.innerHTML='<button>🖨️ الطباعة المخصصة</button><div hidden><select></select><select><option value="0">بدون إجابات</option><option value="1">بالإجابات النموذجية</option></select><button>طباعة A4</button></div>';document.body.append(b);const d=b.lastElementChild,[a,m]=d.querySelectorAll('select');b.firstElementChild.onclick=()=>{d.hidden=!d.hidden;if(!d.hidden){a.replaceChildren(new Option('الاختبار بالكامل',''));for(const t of new Set(active().sections.flatMap(s=>s.questions.flatMap(q=>q.parts.map(p=>p.partTitle)))))a.add(new Option(t.replace(/<[^>]*>/g,''),t));}};d.lastElementChild.onclick=()=>printCurrent(m.value==='1',a.value);})();</script></body></html>
+<style>.mp-bar{position:fixed;bottom:18px;left:18px;z-index:9999;background:#fff;color:#172554;border:1px solid #94a3b8;border-radius:12px;padding:8px;box-shadow:0 4px 18px #0003;max-width:90vw;direction:rtl}.mp-bar button,.mp-bar select{font:inherit;padding:7px;margin:3px;border:1px solid #94a3b8;border-radius:6px}.mp-bar button{background:#164e63;color:white;cursor:pointer}.mp-bar [hidden]{display:none!important}#mp-root{display:none}@media print{@page{size:A4;margin:12mm}body:has(#mp-root){display:block!important;overflow:visible!important;height:auto!important;background:white!important}body:has(#mp-root)>*:not(#mp-root){display:none!important}#mp-root{display:block!important;position:static!important;color:#111;background:white;font:14px Tajawal,Arial,sans-serif;line-height:1.6;width:100%;height:auto;overflow:visible}#mp-root *{max-width:100%;box-shadow:none!important}#mp-root .section-view{display:block!important}#mp-root .mp-item,#mp-root .question-item,#mp-root tr{break-inside:avoid}#mp-root h2,#mp-root h3,#mp-root h4{break-after:avoid}#mp-root table{width:100%;border-collapse:collapse}#mp-root td,#mp-root th{border:1px solid #777;padding:5px}#mp-root thead{display:table-header-group}#mp-root .mp-answer{border-bottom:1px dotted #888;padding:5px;color:#111}#mp-root img,#mp-root svg{max-width:100%;height:auto}#mp-root .chem{direction:ltr;unicode-bidi:isolate}#mp-root .model-answer-box{display:block!important}#mp-root .mp-item{margin:8px 0;padding:5px;border-bottom:1px solid #ddd}}</style><script>(()=>{const b=document.createElement('div');b.className='mp-bar';b.innerHTML='<button>🖨️ الطباعة المخصصة</button><div hidden><select></select><select><option value="0">بدون إجابات</option><option value="1">بالإجابات النموذجية</option></select><button>طباعة A4</button></div>';document.body.append(b);const d=b.lastElementChild,[a,m]=d.querySelectorAll('select');b.firstElementChild.onclick=()=>{d.hidden=!d.hidden;if(!d.hidden){a.replaceChildren(new Option('الاختبار بالكامل',''));for(const t of new Set(active().sections.flatMap(s=>s.questions.flatMap(q=>q.parts.map(p=>p.partTitle)))))a.add(new Option(t.replace(/<[^>]*>/g,''),t));}};d.lastElementChild.onclick=()=>printCurrent(m.value==='1',a.value);})();</script><script id="almethali-print-fit-v3">
+/* Fit oversized individual questions to the printable A4 height. */
+(function(){
+ let touched=[];
+ function restore(){touched.forEach(([el,z])=>{el.style.zoom=z;});touched=[];}
+ function fit(){
+  restore();
+  const pxPerMm=96/25.4, maxHeight=281*pxPerMm;
+  const selectors='.question-card, .question-block, .exam-question, .print-page';
+  document.querySelectorAll(selectors).forEach(el=>{
+   if(el.closest('.question-card .question-block, .question-card .exam-question'))return;
+   const rect=el.getBoundingClientRect();
+   if(rect.height>maxHeight && rect.width>0){
+     const scale=Math.max(.30,Math.min(1,maxHeight/rect.height*.96));
+     touched.push([el,el.style.zoom]);el.style.zoom=String(scale);
+   }
+  });
+ }
+ window.addEventListener('beforeprint',fit);
+ window.addEventListener('afterprint',restore);
+ if(window.matchMedia){const mq=window.matchMedia('print');
+  if(mq.addEventListener)mq.addEventListener('change',e=>e.matches?fit():restore());}
+})();
+</script>
+</body></html>

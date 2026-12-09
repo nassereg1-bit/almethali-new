@@ -1,1 +1,48 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>منصة المثالي | الكيمياء</title><link rel="stylesheet" href="css/portal.css"></head><body><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><header class="top"><a class="logo" href="#" id="home"><img id="brandLogo" class="brand-logo" src="assets/images/brand.jpg" alt="شعار المنصة"><span><span id="brandName">منصة المثالي في الكيمياء</span><small>الكيمياء بأسلوب مختلف</small></span></a><nav><button id="homeBtn">الرئيسية</button><button id="adminBtn">لوحة الإدارة</button></nav></header><main id="root" aria-live="polite"></main><footer>منصة المثالي في الكيمياء • تعليم تفاعلي للمرحلة الثانوية</footer><aside id="newsTicker" hidden aria-label="أخبار المنصة"><div class="news-label">أخبار المثالي</div><div class="news-window"><div class="news-track"></div></div><button id="newsPause" type="button" aria-pressed="false">إيقاف</button></aside><div id="toast" role="status"></div><script src="js/catalog.js"></script><script type="module" src="js/portal.js"></script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>منصة المثالي | الكيمياء</title><link rel="stylesheet" href="css/portal.css"><style id="almethali-print-and-headings-v3">
+/* Consistent accessible question headings */
+.question-title, .question-header, .question-heading, .q-title, .q-header,
+.question-card > h2, .question-card > h3, .question-block > h3 {
+ background: #eaf3fc !important; color: #174a78 !important;
+ border-right: 4px solid #4286b8 !important; border-radius: 7px !important;
+ padding: 9px 12px !important; -webkit-print-color-adjust: exact !important;
+ print-color-adjust: exact !important;
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+ html, body { background: white !important; max-width: none !important; }
+ *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+ .question-card, .question-block, .question-item, .exam-question,
+ table, tr, figure, svg, .exercise, .problem, .page, .print-page {
+   break-inside: avoid !important; page-break-inside: avoid !important;
+ }
+ .question-title, .question-header, .question-heading, .q-title, .q-header,
+ h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+ img, svg, canvas, table { max-width: 100% !important; }
+ .question-card { box-shadow: none !important; }
+}
+</style>
+</head><body><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><header class="top"><a class="logo" href="#" id="home"><img id="brandLogo" class="brand-logo" src="assets/images/brand.jpg" alt="شعار المنصة"><span><span id="brandName">منصة المثالي في الكيمياء</span><small>الكيمياء بأسلوب مختلف</small></span></a><nav><button id="homeBtn">الرئيسية</button><button id="adminBtn">لوحة الإدارة</button></nav></header><main id="root" aria-live="polite"></main><footer>منصة المثالي في الكيمياء • تعليم تفاعلي للمرحلة الثانوية</footer><aside id="newsTicker" hidden aria-label="أخبار المنصة"><div class="news-label">أخبار المثالي</div><div class="news-window"><div class="news-track"></div></div><button id="newsPause" type="button" aria-pressed="false">إيقاف</button></aside><div id="toast" role="status"></div><script src="js/catalog.js"></script><script type="module" src="js/portal.js"></script><script id="almethali-print-fit-v3">
+/* Fit oversized individual questions to the printable A4 height. */
+(function(){
+ let touched=[];
+ function restore(){touched.forEach(([el,z])=>{el.style.zoom=z;});touched=[];}
+ function fit(){
+  restore();
+  const pxPerMm=96/25.4, maxHeight=281*pxPerMm;
+  const selectors='.question-card, .question-block, .exam-question, .print-page';
+  document.querySelectorAll(selectors).forEach(el=>{
+   if(el.closest('.question-card .question-block, .question-card .exam-question'))return;
+   const rect=el.getBoundingClientRect();
+   if(rect.height>maxHeight && rect.width>0){
+     const scale=Math.max(.30,Math.min(1,maxHeight/rect.height*.96));
+     touched.push([el,el.style.zoom]);el.style.zoom=String(scale);
+   }
+  });
+ }
+ window.addEventListener('beforeprint',fit);
+ window.addEventListener('afterprint',restore);
+ if(window.matchMedia){const mq=window.matchMedia('print');
+  if(mq.addEventListener)mq.addEventListener('change',e=>e.matches?fit():restore());}
+})();
+</script>
+</body></html>
