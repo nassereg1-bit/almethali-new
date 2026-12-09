@@ -1022,7 +1022,7 @@
       .question-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
     }
   </style>
-</head>
+<style id="methali-a4-v2">@media print{@page{size:A4 portrait;margin:10mm}html,body{width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:white!important}main,.container,.exam-container,.page-content{max-width:100%!important;width:auto!important;overflow:visible!important;box-shadow:none!important} .question-item,.question-part,.part-block,.q-item,tr,svg,img{break-inside:avoid;page-break-inside:avoid} .question-card{break-inside:auto!important;page-break-inside:auto!important} h1,h2,h3,h4,.part-header{break-after:avoid} img,svg{max-width:100%!important} table{max-width:100%;border-collapse:collapse} thead{display:table-header-group} .chem{direction:ltr;unicode-bidi:isolate} .no-print,#methali-timer{display:none!important} }</style></head>
 <body class="mode-student">
 
   <!-- الشريط العلوي للمنصة -->
@@ -4541,7 +4541,7 @@
     function gradeStudentExam() {
       const missingIds = validateAllStudentQuestionsAnswered();
 
-      if (missingIds.length > 0) {
+      if (missingIds.length > 0 && !window.methaliExpired) {
         missingIds.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("unanswered-highlight");
@@ -6542,7 +6542,7 @@
   gradeStudentExam = function () {
     const missingIds = validateAllStudentQuestionsAnswered();
 
-    if (missingIds.length > 0) {
+    if (missingIds.length > 0 && !window.methaliExpired) {
       missingIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add("unanswered-highlight");
@@ -6876,4 +6876,4 @@
         }
         renderCurrentExam();
       });
-    </script></body></html>
+    </script><script>(function(){let deadline=0,finished=false;const duration=7200000;function init(){const bar=document.getElementById('studentSubmitBar');if(!bar)return;const timer=document.createElement('div');timer.id='methali-timer';timer.style.cssText='position:sticky;top:0;z-index:90;background:#fff;color:#0f4c81;text-align:center;padding:10px;font-weight:bold;border:1px solid #ddd';document.getElementById('examContainer').before(timer);const key='methali-timer-v2:'+location.pathname;function start(reset){finished=false;window.methaliExpired=false;try{deadline=reset?Date.now()+duration:Number(sessionStorage.getItem(key))||Date.now()+duration;sessionStorage.setItem(key,String(deadline))}catch(e){deadline=Date.now()+duration}tick()}function tick(){let n=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent='الوقت المتبقي: '+[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');if(!n&&!finished){finished=true;window.methaliExpired=true;gradeStudentExam();timer.textContent='انتهى وقت الاختبار';}}const grade=gradeStudentExam;gradeStudentExam=function(){grade();if(studentAnswersUnlocked){finished=true;timer.textContent='تم تسليم الاختبار';}};const clear=clearStudentAnswers;clearStudentAnswers=function(){clear();start(true)};const sel=document.getElementById('examSelect');if(sel)sel.addEventListener('change',()=>start(true));start(false);setInterval(()=>{if(!finished)tick()},250)}window.addEventListener('load',init)})();</script></body></html>
