@@ -4450,7 +4450,7 @@
     function gradeStudentExam() {
       const missingIds = validateAllStudentQuestionsAnswered();
 
-      if (missingIds.length > 0) {
+      if (missingIds.length > 0 && !window.methaliTimeExpired) {
         missingIds.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("unanswered-highlight");
@@ -6098,7 +6098,7 @@
   gradeStudentExam = function () {
     const missingIds = validateAllStudentQuestionsAnswered();
 
-    if (missingIds.length > 0) {
+    if (missingIds.length > 0 && !window.methaliTimeExpired) {
       missingIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add("unanswered-highlight");
@@ -6431,4 +6431,4 @@
   if(mq.addEventListener)mq.addEventListener('change',e=>e.matches?fit():restore());}
 })();
 </script>
-</body></html>
+<script id="methali-two-hour-timer">window.addEventListener('DOMContentLoaded',()=>{const box=document.createElement('div');box.style.cssText='position:sticky;top:0;z-index:999;background:#e0f2fe;color:#075985;padding:10px;text-align:center;font-weight:bold';document.body.prepend(box);const deadline=Date.now()+7200000;const tick=()=>{if(typeof studentAnswersUnlocked!=='undefined'&&studentAnswersUnlocked){box.textContent='تم تسليم الاختبار';clearInterval(timer);return;}const n=Math.max(0,Math.ceil((deadline-Date.now())/1000));box.textContent='الوقت المتبقي: '+[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':');if(!n){clearInterval(timer);window.methaliTimeExpired=true;gradeStudentExam();box.textContent='انتهى الوقت';}};const timer=setInterval(tick,1000);tick();});</script><style>@media print{#methali-timer,body>div:first-child[style*="position: sticky"]{display:none!important}}</style></body></html>
